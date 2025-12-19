@@ -10,6 +10,8 @@ class ResearchCenter
 	ResearchCenter(char* n);
 	~ResearchCenter();
 
+	char* getName();
+
 private:
 	char* name;
 	

@@ -15,7 +15,7 @@ Hospital::~Hospital()
 }
 
 // Getter
-char* Hospital::getName() const
+char* Hospital::getHospitalName() const
 {
     return name;
 }

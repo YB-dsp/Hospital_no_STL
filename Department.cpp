@@ -11,3 +11,8 @@ Department::~Department()
 {
 	delete[]name;
 }
+
+char* Department::getName()
+{
+	return name;
+}

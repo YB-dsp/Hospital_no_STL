@@ -10,11 +10,13 @@ class Department
 	Department(char* n);
 	~Department();
 
+	char* getName();
+
 private:
 	char* name;
 
 	Department(Department&);
 };
 
-#endif //__SURVIVOUR_H
+#endif //__DEPARTMENT_H
 

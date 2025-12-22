@@ -1,22 +1,25 @@
-#include <iostream>
-using namespace std;
-#pragma warning(disable:4996)
-
 #ifndef __DEPARTMENT_H
 #define __DEPARTMENT_H
 
+#include <iostream>
+
+
 class Department
 {
-	Department(char* n);
-	~Department();
+public:
+    Department(const char* n);
+    ~Department();
 
-	char* getName();
+    const char* getName() const;
+
 
 private:
-	char* name;
 
-	Department(Department&);
+	    // disable copy
+    Department(const Department&) = delete;
+    Department& operator=(const Department&) = delete;
+
+    char* name;
 };
 
-#endif //__DEPARTMENT_H
-
+#endif // __DEPARTMENT_H

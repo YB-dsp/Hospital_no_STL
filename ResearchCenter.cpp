@@ -1,17 +1,18 @@
 #include "ResearchCenter.h"
+#include <cstring>
 
-ResearchCenter::ResearchCenter(char* n)
+ResearchCenter::ResearchCenter(const char* n)
 {
-	name = new char[strlen(n) + 1];
-	strcpy(name, n);
+    name = new char[strlen(n) + 1];
+    strcpy(name, n);
 }
 
 ResearchCenter::~ResearchCenter()
 {
-	delete[]name;
+    delete[] name;
 }
 
-char* ResearchCenter::getName()
+const char* ResearchCenter::getName() const
 {
-	return name;
+    return name;
 }

@@ -1,21 +1,23 @@
-#include <iostream>
-using namespace std;
-#pragma warning(disable:4996)
-
 #ifndef __RESEARCHCENTER_H
 #define __RESEARCHCENTER_H
 
+#include <iostream>
+
 class ResearchCenter
 {
-	ResearchCenter(char* n);
-	~ResearchCenter();
+public:
+    ResearchCenter(const char* n);
+    ~ResearchCenter();
 
-	char* getName();
+    const char* getName() const;
+
 
 private:
-	char* name;
-	
-	ResearchCenter(ResearchCenter&);
+	    // disable copy
+    ResearchCenter(const ResearchCenter&) = delete;
+    ResearchCenter& operator=(const ResearchCenter&) = delete;
+
+    char* name;
 };
 
-#endif //__RESEARCHCENTER_H
+#endif // __RESEARCHCENTER_H

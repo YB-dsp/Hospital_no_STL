@@ -1,18 +1,18 @@
 #include "Department.h"
+#include <cstring>
 
-Department::Department(char* n)
+Department::Department(const char* n)
 {
-	name = new char[strlen(n) + 1];
-	strcpy(name, n);
-
+    name = new char[strlen(n) + 1];
+    strcpy(name, n);
 }
 
 Department::~Department()
 {
-	delete[]name;
+    delete[] name;
 }
 
-char* Department::getName()
+const char* Department::getName() const
 {
-	return name;
+    return name;
 }

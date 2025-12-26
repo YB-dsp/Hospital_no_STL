@@ -129,16 +129,26 @@
   <ItemGroup>
     <ClInclude Include="Date.h" />
     <ClInclude Include="Department.h" />
+    <ClInclude Include="Doctor.h" />
     <ClInclude Include="Employee.h" />
+    <ClInclude Include="Hospital.h" />
+    <ClInclude Include="Nurse.h" />
     <ClInclude Include="Person.h" />
     <ClInclude Include="ResearchCenter.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Date.cpp" />
     <ClCompile Include="Department.cpp" />
+    <ClCompile Include="Doctor.cpp" />
     <ClCompile Include="Employee.cpp" />
+    <ClCompile Include="Hospital.cpp" />
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="Nurse.cpp" />
     <ClCompile Include="Person.cpp" />
     <ClCompile Include="ResearchCenter.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="hospital_test.exe" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

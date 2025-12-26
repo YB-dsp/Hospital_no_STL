@@ -1,0 +1,22 @@
+#include <iostream>
+using namespace std;
+
+#include "Employee.h"
+#include "Department.h"
+
+#ifndef __NURSE_H
+#define __NURSE_H
+
+class Nurse : protected Employee
+{
+private:
+	int experienceYears;
+	Department* dept;
+
+protected:
+	Nurse(char* n, Date bday, int id, Person::eGender gender, int expYears, Department* d);
+	
+	int getExperienceYears();
+	Department* getDepartment();
+};
+#endif //__NURSE_H

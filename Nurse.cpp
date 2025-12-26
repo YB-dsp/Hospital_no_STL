@@ -15,3 +15,8 @@ Department* Nurse::getDepartment()
 {
 	return dept;
 }
+
+void Nurse::setDepartment(Department* d)
+{
+	dept = d;
+}

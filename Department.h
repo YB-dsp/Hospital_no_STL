@@ -11,7 +11,7 @@ public:
     ~Department();
 
     const char* getName() const;
-
+    // need to add array of pointer to employyes and another to patients.
 
 private:
 

@@ -36,4 +36,5 @@ Department* Doctor::getDepartment()
 void Doctor::setDepartment(Department* dept)
 {
     this->dept = dept;
+    //Need to set this function for bilateral inclusion
 }

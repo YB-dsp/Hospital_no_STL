@@ -18,6 +18,7 @@ protected:
 	
 	int getExperienceYears();
 	Department* getDepartment();
+	void setExperience(int xp);
 	void setDepartment(Department* d);
 };
 #endif //__NURSE_H

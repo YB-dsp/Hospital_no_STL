@@ -16,7 +16,13 @@ Department* Nurse::getDepartment()
 	return dept;
 }
 
+void Nurse::setExperience(int xp)
+{
+	experienceYears = xp;
+}
+
 void Nurse::setDepartment(Department* d)
 {
 	dept = d;
+	//Need to set this function for bilateral inclusion
 }

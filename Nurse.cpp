@@ -21,8 +21,14 @@ void Nurse::setExperience(int xp)
 	experienceYears = xp;
 }
 
-void Nurse::setDepartment(Department* d)
+void Nurse::setDepartment(Department* newDept)
 {
-	dept = d;
-	//Need to set this function for bilateral inclusion
+    if (dept != newDept)
+    {
+        if (dept != nullptr)
+            dept->removeNurse(this); //remove nurse from previous dept
+        dept = newDept;               // point to new dept
+        if (dept != nullptr)
+            dept->addNurse(this);    // Add nurse to new dept.
+    }
 }

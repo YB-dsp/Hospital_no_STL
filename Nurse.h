@@ -13,12 +13,12 @@ private:
 	int experienceYears;
 	Department* dept;
 
-protected:
+public:
 	Nurse(char* n, Date bday, int id, Person::eGender gender, int expYears, Department* d);
 	
 	int getExperienceYears();
 	Department* getDepartment();
 	void setExperience(int xp);
-	void setDepartment(Department* d);
+	void setDepartment(Department* newDept);
 };
 #endif //__NURSE_H

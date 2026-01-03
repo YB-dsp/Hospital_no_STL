@@ -58,6 +58,7 @@ void Department::removeDoctor(Doctor* theDoc)
     int index = doctorExists(theDoc);
     if (index != -1)
     {
+		theDoc->setDepartment(nullptr);
         for (int i = index; i < logicalNumOfDocs-1; i++)
             doctors[i] = doctors[i + 1];
         logicalNumOfDocs--;
@@ -69,6 +70,7 @@ void Department::removeNurse(Nurse* theNurse)
     int index = nurseExists(theNurse);
     if (index != -1)
     {
+		theNurse->setDepartment(nullptr);
         for (int i = index; i < logicalNumOfNurses-1; i++)
             nurses[i] = nurses[i + 1];
         logicalNumOfNurses--;

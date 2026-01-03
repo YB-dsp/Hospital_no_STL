@@ -9,7 +9,8 @@ Doctor::Doctor(char* n, Date bday, int id, Person::eGender gender , char* spec, 
 {
     Speciality = new char[strlen(spec) + 1];
     strcpy(Speciality, spec);
-    this->dept = dept;
+	dept = nullptr;
+	setDepartment(dept);
 }
 
 

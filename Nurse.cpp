@@ -4,7 +4,8 @@
 Nurse::Nurse(char* n, Date bday, int id, Person::eGender gender, int expYears, Department* d) :Employee(n, bday, id, gender)
 {
 	experienceYears = expYears;
-	dept = d;
+    dept = nullptr;
+	setDepartment(d);
 }
 
 int Nurse::getExperienceYears()

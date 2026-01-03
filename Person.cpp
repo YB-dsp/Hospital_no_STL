@@ -1,3 +1,4 @@
+#pragma warning (disable: 4996)
 #include "Person.h"
 
 Person::Person(char* n, Date bday, int id, eGender gender) :id(id) , birthDay(bday)

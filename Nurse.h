@@ -1,11 +1,13 @@
 #include <iostream>
 using namespace std;
 
-#include "Employee.h"
-#include "Department.h"
 
 #ifndef __NURSE_H
 #define __NURSE_H
+
+#include "Employee.h"
+#include "Department.h"
+
 
 class Nurse : protected Employee
 {

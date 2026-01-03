@@ -1,10 +1,10 @@
+#ifndef __DOCTOR_H
+#define __DOCTOR_H
+
 #include <iostream>
 using namespace std;
 #include "Department.h"
 #include "Employee.h"
-
-#ifndef __DOCTOR_H
-#define __DOCTOR_H
 
 class Doctor : protected Employee
 {   

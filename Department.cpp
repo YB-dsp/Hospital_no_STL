@@ -1,3 +1,4 @@
+#pragma warning (disable: 4996)
 #include "Department.h"
 #include "Doctor.h"
 #include "Nurse.h"
@@ -30,8 +31,7 @@ void Department::addDoctor(Doctor* theDoc)
 {
     if (theDoc != nullptr && doctorExists(theDoc) == -1)
     {
-        if (logicalNumOfDocs == physicalNumOfDocs)
-            growDoctorsIfNeeded();
+        growDoctorsIfNeeded();
 
         doctors[logicalNumOfDocs] = theDoc;
         logicalNumOfDocs++;
@@ -44,8 +44,7 @@ void Department::addNurse(Nurse* theNurse)
 {
     if (theNurse != nullptr && nurseExists(theNurse) == -1)
     {
-        if (logicalNumOfNurses == physicalNumOfNurses)
-            growNursesIfNeeded();
+        growNursesIfNeeded();
 
         nurses[logicalNumOfNurses] = theNurse;
         logicalNumOfNurses++;

@@ -1,3 +1,4 @@
+#pragma warning (disable: 4996)
 #include "Date.h"
 
 Date::Date(int d, eMonth m, int y)

@@ -1,10 +1,9 @@
-#include <iostream>
-using namespace std;
-
-#include "Person.h"
-
 #ifndef __EMPLOYEE_H
 #define __EMPLOYEE_H
+
+#include <iostream>
+using namespace std;
+#include "Person.h"
 
 class Employee : protected Person
 {
@@ -19,6 +18,6 @@ protected:
 public:
 	int getWorkId();
 };
-int Employee::workerCnt = 0;
+
 
 #endif //__EMPLOYEE_H

@@ -1,10 +1,11 @@
 #include <iostream>
 using namespace std;
 
-#include "Date.h"
-
 #ifndef __PERSON_H
 #define __PERSON_H
+
+#include "Date.h"
+
 
 class Person
 {

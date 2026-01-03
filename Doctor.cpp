@@ -1,3 +1,4 @@
+#pragma warning (disable: 4996)
 #include "Doctor.h"
 #include "Department.h"
 #include <cstring>

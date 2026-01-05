@@ -3,7 +3,7 @@
 
 #include <iostream>
 using namespace std;
-
+#include <cstring>
 #include "Date.h"
 
 class Article

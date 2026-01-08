@@ -14,7 +14,7 @@ private:
 	
 protected:
 	Employee(char* n, Date bday, int id, eGender gender);
-	/// We still need to decide if copy/move costructors are necessary
+	Employee(Employee& E);
 public:
 	int getWorkId();
 };

@@ -19,6 +19,7 @@ private:
 
 public:
 	Researcher(char* n, Date bday, int id, Person::eGender gender);
+	Researcher(Researcher& r);
 	~Researcher();
 
 	void addArticle(Article* a);

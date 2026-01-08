@@ -8,6 +8,18 @@ Date::Date(int d, eMonth m, int y)
 	year = y;
 }
 
+Date::Date(const Date& d)
+{
+	*this = d;
+}
+
+void Date::operator=(const Date& d)
+{
+	day = d.day;
+	month = d.month;
+	year = d.year;
+}
+
 Date Date::getDate()
 {
 	return *this;

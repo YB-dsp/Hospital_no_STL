@@ -10,6 +10,20 @@ Article::Article(char* n, Date d, char* mag)
 	dateOfPublishment = d;
 }
 
+void Article::operator=(const Article& a)
+{
+	title = new char[strlen(a.title) + 1];
+	strcpy(title, a.title);
+	magazine = new char[strlen(a.magazine) + 1];
+	strcpy(magazine, a.magazine);
+	dateOfPublishment = a.dateOfPublishment;
+}
+
+Article::Article(const Article& a)
+{
+	*this = a;
+}
+
 Article::~Article()
 {
 	delete[]title;

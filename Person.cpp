@@ -9,6 +9,12 @@ Person::Person(char* n, Date bday, int id, eGender gender) :id(id) , birthDay(bd
 	this->gender = gender;
 }
 
+Person::Person(Person& P) : id(P.id), birthDay(P.birthDay)
+{
+	name = new char[strlen(P.name) + 1];
+	strcpy(name, P.name);
+}
+
 Person::~Person()
 {
 	delete[]name;

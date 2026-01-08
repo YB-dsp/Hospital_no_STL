@@ -2,6 +2,11 @@
 #define HOSPITAL_H
 
 #include "Department.h"
+#include "Doctor.h"
+#include "Nurse.h"
+#include "Patient.h"
+#include "Employee.h"
+#include "Researcher.h"
 #include "ResearchCenter.h"
 #include <string>
 #include <iostream>
@@ -18,8 +23,14 @@ private:
     int physicalNumOfDepartments;
     int logicalNumOfDepartments;
 
+
+
     // Research center (must be initialized with the hospital)
     ResearchCenter* researchCenter;
+    
+	Doctor* doctors;  // arrays of COPIES of all hospital staff and patients
+	Nurse* nurses;      // we must implement methods to add to these arrays.
+	Patient* patients;
 
     // copy constructor and assignment operator are disabled
     Hospital(const Hospital&) = delete;

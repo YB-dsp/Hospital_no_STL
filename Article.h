@@ -13,11 +13,12 @@ private:
 	Date dateOfPublishment;
 	char* magazine;
 
-	void operator=(const Article& a);
-	Article(const Article& a);
+	
 
 public:
 	Article(char* n, Date d, char* c);
+	void operator=(const Article& a);
+	Article(const Article& a);
 	~Article();
 
 	

@@ -9,6 +9,9 @@ class Date
 public:
 	enum eMonth { JANUARY = 1, FEBUARY, MARCH, APRIL, MAY, JUNE, JULY, AUGUST, SEPTEMBER, OCTOBER, NOVEMBER, DECEMBER };
 	Date(int d = 1, eMonth m = (eMonth)1, int y = 2025);
+	Date(const Date& d);
+	void operator=(const Date& d);
+
 
 	Date getDate();
 	void setDate(int d = 1, eMonth m = (eMonth)1, int y = 2025);

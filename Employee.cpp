@@ -8,6 +8,11 @@ Employee::Employee(char* n, Date bday, int id, eGender gender) : Person(n, bday,
 	workId = workerCnt++; 
 }
 
+Employee::Employee(Employee& E) : Person(E)
+{
+	workId = E.workId;
+}
+
 int Employee::getWorkId()
 {
 	return workId;

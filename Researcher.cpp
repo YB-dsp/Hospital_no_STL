@@ -9,9 +9,24 @@ Researcher::Researcher(char* n, Date bday, int id, Person::eGender gender)
     articles = new Article * [physicalNumOfArticles];
 }
 
+Researcher::Researcher(Researcher& r) : Employee(r)
+, logicalNumOfArticles(r.logicalNumOfArticles)
+, physicalNumOfArticles(r.physicalNumOfArticles)
+{
+    articles = new Article * [physicalNumOfArticles];
+    for (int i = 0; i < logicalNumOfArticles; i++)
+    {
+		articles[i] = new Article(*r.articles[i]);      // Deep copy of articles
+    }
+}
+
 Researcher::~Researcher()
 {
-    delete[] articles; // If a resercher quits the reserch center, his papers remain in the world.
+    for (int i = 0; i < logicalNumOfArticles; i++)
+    {
+        delete articles[i];      // Delete each Article
+	}
+    delete[] articles; 
 }
 
 void Researcher::growArticlesIfNeeded()

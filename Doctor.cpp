@@ -13,6 +13,14 @@ Doctor::Doctor(char* n, Date bday, int id, Person::eGender gender , char* spec, 
 	setDepartment(dept);
 }
 
+Doctor::Doctor(Doctor& doc) : Employee(doc)
+{
+    Speciality = new char[strlen(doc.Speciality) + 1];
+    strcpy(Speciality, doc.Speciality);
+    dept = nullptr;
+	setDepartment(doc.dept);
+}
+
 
 Doctor::~Doctor()
 {

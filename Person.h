@@ -19,10 +19,11 @@ private:
 	eGender gender;
 
 
-	Person(Person& P); // block copy c'tor
+	
 	void operator=(Person& P); // block operator =
 protected:
 	Person(char* n, Date bday, int id , eGender gender);
+	Person(Person& P);
 	~Person(); //d'tor
 
 	void setName(char* n);

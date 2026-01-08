@@ -13,7 +13,7 @@ class Doctor : protected Employee
         Department* dept;
     public:
         Doctor(char* n, Date bday, int id, Person::eGender gender, char* spec, Department* dept = nullptr);  // c'tor
-        /// We still need to decide if copy/move costructors are necessary
+        Doctor(Doctor& doc);
         ~Doctor(); //d'tor
         
         void setSpeciality(char* spec);

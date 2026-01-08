@@ -8,6 +8,13 @@ Nurse::Nurse(char* n, Date bday, int id, Person::eGender gender, int expYears, D
 	setDepartment(d);
 }
 
+Nurse::Nurse(Nurse& n): Employee(n)
+{
+    experienceYears = n.experienceYears;
+    dept = nullptr;
+	setDepartment(n.dept);
+}
+
 int Nurse::getExperienceYears()
 {
 	return experienceYears;

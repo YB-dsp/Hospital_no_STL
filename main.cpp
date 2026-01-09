@@ -97,14 +97,14 @@ int main()
             cin.getline(spec, 20);
 
             cout << "Enter Department Name to assign: ";
-            char deptName[100]; cin.getline(deptName, 99);
+            char deptName[100];
+            cin.getline(deptName, 99);
 
             Department* dept = h.getDepartmentByName(deptName);  // We need to add logic that check if department exists
             if (dept) {
-                // Adjust constructor arguments to match your Person/Employee/Doctor classes
                 Doctor* d = new Doctor(buffer, Date(1, (Date::eMonth)1, 1980), id, (Person::eGender)gen, spec);
                 h.addDoctor(d, dept);
-                delete d; // Clean up temp
+                delete d;
             }
             else {
                 cout << "Department not found!, action falied\n";

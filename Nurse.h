@@ -9,7 +9,7 @@ using namespace std;
 #include "Department.h"
 
 
-class Nurse : protected Employee
+class Nurse : public Employee
 {
 private:
 	int experienceYears;

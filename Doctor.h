@@ -6,7 +6,7 @@ using namespace std;
 #include "Department.h"
 #include "Employee.h"
 
-class Doctor : protected Employee
+class Doctor : public Employee
 {   
     private:
         char* Speciality;

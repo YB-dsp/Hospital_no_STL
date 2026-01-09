@@ -5,7 +5,7 @@
 using namespace std;
 #include "Person.h"
 
-class Employee : protected Person
+class Employee : public Person
 {
 private:
 	static int workerCnt;

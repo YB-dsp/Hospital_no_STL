@@ -5,14 +5,14 @@ Patient::Patient(const char* name, Date bday, int id, Person::eGender gender): P
 {
 	physicalNumOfVisits = 2;
 	logicalNumOfVisits = 0;
-	visits = nullptr;
+	visits = new Visit* [physicalNumOfVisits];
 }
 
 Patient::Patient(Patient& p): Person(p)
 {
 	physicalNumOfVisits = 2;
 	logicalNumOfVisits = 0;
-	visits = nullptr;
+	visits = new Visit * [physicalNumOfVisits];
 }
 
 Patient::~Patient()

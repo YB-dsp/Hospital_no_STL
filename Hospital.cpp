@@ -38,6 +38,17 @@ Hospital::Hospital(const string& name)
     physicalNumOfNurses = 2;
     nurses = new Nurse*[physicalNumOfNurses];
 
+	logicalNumOfPatients = 0;
+	physicalNumOfPatients = 2;
+	patients = new Patient * [physicalNumOfPatients];
+	logicalNumOfVisits = 0;
+	physicalNumOfVisits = 2;
+	visits = new Visit * [physicalNumOfVisits];
+	logicalNumOfResearchers = 0;
+	physicalNumOfResearchers = 2;
+	researchers = new Researcher * [physicalNumOfResearchers];
+
+
     // Research center must be initialized during Hospital init
     // (Using hospital name + " Research Center")
     string rcName = name + " Research Center";

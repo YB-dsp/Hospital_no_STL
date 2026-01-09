@@ -28,12 +28,12 @@ void Person::setName(char* n)
 	strcpy(name, n);
 }
 
-char* Person::getName()
+const char* Person::getName()
 {
 	return name;
 }
 
-const int Person::getId()
+int Person::getId()
 {
 	return id;
 }

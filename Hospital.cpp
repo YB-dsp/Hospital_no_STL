@@ -170,3 +170,35 @@ void Hospital::DisplayAllemployees()
         cout << " - " << nurses[i]->getName() << ", Experience Years: " << nurses[i]->getExperienceYears() << endl;
     }
 }
+void Hospital::addPatient(Patient* p)
+{
+	growDepartmentsIfNeeded();
+	patients[logicalNumOfPatients] = new Patient(*p);
+	logicalNumOfPatients++;
+}
+
+void Hospital::growPatientsIfNeeded()
+{
+	if (logicalNumOfPatients == physicalNumOfPatients)
+    {
+        physicalNumOfPatients *= 2;
+        Patient** temp = new Patient * [physicalNumOfPatients];
+        for (int i = 0; i < logicalNumOfPatients; i++)
+        {
+            temp[i] = patients[i];
+        }
+        delete[] patients;
+        patients = temp;
+    }
+}
+
+Patient* Hospital::getPatientById(int id)
+{
+	for (int i = 0; i < logicalNumOfPatients; i++)
+    {
+        if(patients[i]->getId() == id)
+        {
+            return patients[i];
+        }
+    }
+}

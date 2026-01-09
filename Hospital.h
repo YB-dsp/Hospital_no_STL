@@ -33,7 +33,11 @@ private:
 	Doctor** doctors;  // arrays of COPIES of all hospital staff and patients
 	Nurse** nurses;      // we must implement methods to add to these arrays.
 	Patient** patients;
+	int logicalNumOfPatients;
+	int physicalNumOfPatients;
 	Visit** visits;
+	int logicalNumOfVisits;
+	int physicalNumOfVisits;
 
     // copy constructor and assignment operator are disabled
     Hospital(const Hospital&) = delete;
@@ -72,6 +76,11 @@ public:
     void addNurse(Nurse* nurse, Department* department);
 
     void DisplayAllemployees();
+	void addPatient(Patient* p);
+	void growPatientsIfNeeded();
+    Patient* getPatientById(int id);
+
+	void newVisit(Patient* p, char* purpose, const Date& arrival, Employee* caretaker, Department* dept);
 };
 
 #endif // HOSPITAL_H

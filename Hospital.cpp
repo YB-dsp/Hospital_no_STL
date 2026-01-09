@@ -201,4 +201,26 @@ Patient* Hospital::getPatientById(int id)
             return patients[i];
         }
     }
+	return nullptr;
+}
+
+void Hospital::newVisit(Patient* p, char* purpose, const Date& arrival, Employee* caretaker, Department* dept)
+{
+	growVisitsIfNeeded();
+	visits[logicalNumOfVisits] = p->createVisit(purpose, arrival, caretaker, dept);
+}
+
+void Hospital::growVisitsIfNeeded()
+{
+    if (logicalNumOfVisits == physicalNumOfVisits)
+    {
+        physicalNumOfVisits *= 2;
+        Visit** temp = new Visit * [physicalNumOfVisits];
+        for (int i = 0; i < logicalNumOfVisits; i++)
+        {
+            temp[i] = visits[i];
+        }
+        delete[] visits;
+        visits = temp;
+	}
 }

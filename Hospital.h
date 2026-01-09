@@ -81,6 +81,7 @@ public:
     Patient* getPatientById(int id);
 
 	void newVisit(Patient* p, char* purpose, const Date& arrival, Employee* caretaker, Department* dept);
+	void growVisitsIfNeeded();
 };
 
 #endif // HOSPITAL_H

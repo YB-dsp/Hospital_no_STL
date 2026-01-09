@@ -2,7 +2,10 @@
 #define __RESEARCHCENTER_H
 
 #include <iostream>
+using namespace std;
+#include <cstring>
 
+class Researcher;
 class ResearchCenter
 {
 public:
@@ -11,6 +14,8 @@ public:
 
     const char* getName() const;
 
+  void addResearcher(Researcher* r);
+    
 
 private:
 	    // disable copy
@@ -18,6 +23,13 @@ private:
     ResearchCenter& operator=(const ResearchCenter&) = delete;
 
     char* name;
+    Researcher** researchers;
+    int logicalNumOfResearchers;
+    int physicalNumOfResearchers;
+    void growResearchersIfNeeded();
 };
+
+
+
 
 #endif // __RESEARCHCENTER_H

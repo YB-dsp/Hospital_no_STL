@@ -53,3 +53,29 @@ void Researcher::growArticlesIfNeeded()
     delete[] articles;
     articles = temp;
 }
+
+int Researcher::getArticlesCount() const
+{
+    return this->logicalNumOfArticles;
+}
+
+void Researcher::showResearcherArticles() 
+    {
+        cout << "Articles by Researcher " << getName() << ":\n";
+        for (int i = 0; i < logicalNumOfArticles; i++)
+        {
+            cout << " - " << articles[i]->getTitle() << ", Published on: ";
+            Date pubDate = articles[i]->getDateOfPublishment();
+            cout << pubDate.getDay() << "/" << pubDate.getMonth() << "/" << pubDate.getYear() << endl;
+        }
+
+    }
+	
+
+// implementation of the > operator
+bool Researcher::operator>(const Researcher& other) const
+{
+    // Compare based on the number of articles
+    return this->logicalNumOfArticles > other.logicalNumOfArticles;
+}
+

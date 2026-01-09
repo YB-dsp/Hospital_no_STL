@@ -21,7 +21,8 @@ public:
     int nurseExists(Nurse* theNurse);
 
     const char* getName() const;
-    
+    const Department& operator+=(Doctor& doctor);
+    const Department& operator+=(Nurse& nurse);
 
 private:
 

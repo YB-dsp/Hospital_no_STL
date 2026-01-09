@@ -14,6 +14,9 @@ public:
 
 
 	Date getDate();
+	int getDay() const;
+	int getMonth() const;
+	int getYear() const;
 	void setDate(int d = 1, eMonth m = (eMonth)1, int y = 2025);
 	void setDate(Date& d);
 

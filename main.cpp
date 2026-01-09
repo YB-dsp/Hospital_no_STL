@@ -34,7 +34,8 @@ int main()
         cout << "8.  Show All Medical Staff\n";
         cout << "9.  Show All Researchers\n";
         cout << "10. Search Patient by ID\n";
-        cout << "11. Exit\n";
+        cout << "11. Show Researchers in Research Center\n";
+        cout << "12. Exit\n";
         cout << "Select option: ";
         cin >> choice;
         cin.ignore(); // Clean buffer
@@ -235,7 +236,7 @@ int main()
         case 8: // Show Medical Staff
             h.DisplayAllemployees();
             break;
-            
+
         case 9: 
              h.showResearchers(); 
             break;
@@ -253,7 +254,11 @@ int main()
             }
             break;
         }
-        case 11:
+        case 11: // Show Researchers in Research Center
+            h.showResearchers();
+            break;
+
+        case 12: // Exit
             running = false;
             cout << "Goodbye!\n";
             break;
@@ -275,8 +280,7 @@ void initHardCodedData(Hospital& h)
     Department* cardio = h.getDepartmentByName("Cardiology");
     Department* neuro = h.getDepartmentByName("Neurology");
 
-    // 2. Doctors
-    // (Name, Bday, ID, Specialty)
+    // 2. Doctors (Standard Add)
     Doctor* d1 = new Doctor("Dr House", Date(15, (Date::eMonth)5, 1959), 101, (Person::eGender)0, "Diagnostics");
     h.addDoctor(d1, cardio);
     delete d1;
@@ -285,23 +289,81 @@ void initHardCodedData(Hospital& h)
     h.addDoctor(d2, neuro);
     delete d2;
 
-    // 3. Nurses
-    // (Name, Bday, ID, YearsExp)
+    // --- TEST 1: Hospital += Doctor ---
+    Doctor* d3 = new Doctor("Dr. HospitalOp", Date(1, (Date::eMonth)1, 1980), 103, (Person::eGender)0, "General");
+    h += *d3; 
+    delete d3; 
+
+    // --- TEST 2: Department += Doctor (NEW!) ---
+    // 1. Create doctor
+    Doctor* d4 = new Doctor("Dr. DeptOp", Date(5, (Date::eMonth)5, 1985), 104, (Person::eGender)0, "Neurosurgeon");
+    
+    // 2. Use operator to assign to Cardiology
+    if (cardio) {
+        *cardio += *d4; 
+    }
+    
+    // 3. Add to hospital so they appear in lists
+    h += *d4; 
+    delete d4;
+    // ------------------------------------------
+
+    // 3. Nurses (Standard Add)
     Nurse* n1 = new Nurse("Nurse Joy", Date(1, (Date::eMonth)4, 1990), 201, (Person::eGender)1, 5);
     h.addNurse(n1, cardio);
+    delete n1; 
+
+    // --- TEST 3: Hospital += Nurse ---
+    Nurse* n2 = new Nurse("Nurse HospitalOp", Date(5, (Date::eMonth)5, 1995), 202, (Person::eGender)1, 10);
+    h += *n2; 
+    delete n2;
+
+    // --- TEST 4: Department += Nurse (NEW!) ---
+    Nurse* n3 = new Nurse("Nurse DeptOp", Date(10, (Date::eMonth)10, 1998), 203, (Person::eGender)1, 2);
+    if (cardio) {
+        *cardio += *n3;
+    }
+    h += *n3;
+    delete n3;
+    // ------------------------------------------
 
     // 4. Researchers
     Researcher* r1 = new Researcher("Prof. Oak", Date(1, (Date::eMonth)1, 1950), 301, (Person::eGender)1);
     h.addResearcher(r1);
+    
 
-    // 5. Article
-    h.addArticleToResearcher(r1, "Effects of Pokemon on Health", Date(10, (Date::eMonth)10, 2025), "Science Today");
+    Researcher* r2 = new Researcher("Prof. Elm", Date(2, (Date::eMonth)2, 1960), 302, (Person::eGender)0);
+    h.addResearcher(r2);
+   
+    // 5. Articles & Comparison
+    Researcher* oak = h.getResearcherById(r1->getWorkId()); // uses workId
+    Researcher* elm = h.getResearcherById(r2->getWorkId()); // uses workId
+    delete r1;
+    delete r2;  
+
+    if (oak && elm) {
+        h.addArticleToResearcher(oak, "Effects of Pokemon on Health", Date(10, (Date::eMonth)10, 2025), "Science Today");
+        h.addArticleToResearcher(elm, "Evolutionary Stones", Date(1, (Date::eMonth)1, 2024), "Nature");
+        h.addArticleToResearcher(elm, "Breeding Mechanics", Date(5, (Date::eMonth)3, 2024), "PokeScience");
+
+        cout << "\n======================================" << endl;
+        cout << "TESTING > OPERATOR (Researcher Comparison)" << endl;
+        cout << "Prof. Elm Articles: " << elm->getArticlesCount() << endl; 
+        cout << "Prof. Oak Articles: " << oak->getArticlesCount() << endl;
+        
+        if (*elm > *oak) {
+            cout << "Result: Success! Prof. Elm > Prof. Oak" << endl;
+        } else {
+            cout << "Result: Failure! Logic is incorrect." << endl;
+        }
+        cout << "======================================\n" << endl;
+    }
 
     // 6. Patients & Visits
     Patient* p1 = new Patient("Ash Ketchum", Date(22, (Date::eMonth)5, 1987), 999, (Person::eGender)0, cardio);
     h.addPatient(p1);
+    delete p1; 
 
-    // Retrieve the patient stored in system to add a visit
     Patient* storedP1 = h.getPatientById(999);
     if (storedP1 && cardio) {
         h.newVisit(storedP1, "Chest Pain", Date(9, (Date::eMonth)1, 2026), nullptr, cardio);

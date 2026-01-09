@@ -256,7 +256,7 @@ Researcher* Hospital::getResearcherById(int id)
 {
     for (int i = 0; i < logicalNumOfResearchers; i++)
     {
-        if(researchers[i]->getId() == id)
+        if(researchers[i]->getWorkId() == id)
         {
             return researchers[i];
         }
@@ -309,6 +309,18 @@ void Hospital::showResearchers()
 {
     cout << "Researchers in Hospital:" << endl;
     for (int i = 0; i < logicalNumOfResearchers; ++i) {
-        cout << " - " << researchers[i]->getName() << ", Work ID: " << researchers[i]->getWorkId() << endl;
+        cout << " - " << researchers[i]->getName() << ", Work ID: " << researchers[i]->getWorkId() << ", Articles: " << researchers[i]->getArticlesCount() << endl;
+        researchers[i]->showResearcherArticles();
     }
 }
+
+void Hospital::operator+=(Doctor& doc)
+{
+    Hospital::addDoctor(&doc,nullptr);
+}
+
+void Hospital::operator+=(Nurse& nurse)
+{
+    Hospital::addNurse(&nurse,nullptr);
+}
+

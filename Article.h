@@ -20,7 +20,8 @@ public:
 	void operator=(const Article& a);
 	Article(const Article& a);
 	~Article();
-
+	const char* getTitle() const;
+	Date getDateOfPublishment() const;
 	
 };
 

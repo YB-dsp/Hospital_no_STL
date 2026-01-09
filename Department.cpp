@@ -138,3 +138,16 @@ void Department::growNursesIfNeeded()
     nurses = temp;
 }
 
+const Department& Department::operator+=(Doctor& doctor)
+{
+    // We use '&doctor' because your function expects a pointer (Doctor*)
+    addDoctor(&doctor); 
+    return *this; // Return the department to allow chaining
+}
+
+const Department& Department::operator+=(Nurse& nurse)
+{
+    addNurse(&nurse); 
+    return *this;
+}
+

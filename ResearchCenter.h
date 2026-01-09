@@ -27,6 +27,7 @@ private:
     int logicalNumOfResearchers;
     int physicalNumOfResearchers;
     void growResearchersIfNeeded();
+    
 };
 
 

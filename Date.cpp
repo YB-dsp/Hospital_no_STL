@@ -36,3 +36,18 @@ void Date::setDate(Date& d)
 {
 	*this = d;
 }
+
+int Date::getDay() const
+{
+	return day;
+}
+
+int Date::getMonth() const
+{
+	return static_cast<int>(month);
+}
+
+int Date::getYear() const
+{
+	return year;
+}

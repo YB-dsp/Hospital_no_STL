@@ -94,6 +94,13 @@ public:
     void DisplayAllemployees();
     void showDepartmentPatients(Department* dept);
     void showResearchers();
+    // enabling operand uses:
+    //+= Doctor
+    void operator+=(Doctor& doc);
+
+    //+= Nurse
+    void operator+=(Nurse& nurse);
+   
 };
 
 #endif // HOSPITAL_H

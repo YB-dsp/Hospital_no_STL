@@ -23,6 +23,11 @@ public:
 	~Researcher();
 
 	void addArticle(const char* title, Date publishment, const char* mag);
+	int getArticlesCount() const;
+	void showResearcherArticles();
+	 // researcher no.article comparision > operator
+	bool operator>(const Researcher& other) const;
+    
 };
 
 #endif //__RESEARCHER_H             

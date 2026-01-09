@@ -30,3 +30,12 @@ Article::~Article()
 	delete[]magazine;
 }
 
+const char* Article::getTitle() const
+{
+	return title;
+}
+
+Date Article::getDateOfPublishment() const
+{
+	return dateOfPublishment;
+}

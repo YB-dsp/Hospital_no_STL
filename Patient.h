@@ -7,20 +7,21 @@ using namespace std;
 #include "Person.h"
 class Employee; // Forward declaration
 class Department; // Forward declaration
-
+class Visit; // Forward declaration
 
 class Patient : public Person {
 private:
-    // Visit Card Specific Details (from text)
-    char* purposeOfVisit;     // "Purpose of arrival"
-    Date arrivalDate;         // "Date of arrival"
-    Employee* caretaker;      // "Main staff member treating them"
-	Department* assignedDepartment; // "Department where the patient is being treated"
+	Visit** visits;
+	int logicalNumOfVisits;
+	int physicalNumOfVisits;
 
 public:
-    Patient(char* name, Date bday, int id, Person::eGender gender, char* visitReason, Date arrival, Employee* care, Department* dept);
+    Patient(char* name, Date bday, int id, Person::eGender gender);
     Patient(Patient& p);
 	~Patient(); // d'tor
+
+	Visit* createVisit(char* purpose, const Date& arrival, Employee* caretaker, Department* dept);
+	void growVisitsIfNeeded();
 };
 
 #endif //__PATIENT_H

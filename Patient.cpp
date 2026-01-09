@@ -1,25 +1,48 @@
 #include "Patient.h"
+#include "Visit.h"
 
-Patient::Patient(char* name, Date bday, int id, Person::eGender gender, char* visitReason, Date arrival, Employee* care, Department* dept)
-	: Person(name, bday,id,gender)
+Patient::Patient(char* name, Date bday, int id, Person::eGender gender): Person(name,bday,id,gender)
 {
-	purposeOfVisit = new char[strlen(visitReason) + 1];
-	strcpy(purposeOfVisit, visitReason);
-	arrivalDate = arrival;
-	caretaker = care;
-	assignedDepartment = dept;
+	physicalNumOfVisits = 2;
+	logicalNumOfVisits = 0;
+	visits = nullptr;
 }
 
 Patient::Patient(Patient& p): Person(p)
 {
-	purposeOfVisit = new char[strlen(p.purposeOfVisit) + 1];
-	strcpy(purposeOfVisit, p.purposeOfVisit);
-	arrivalDate = p.arrivalDate;
-	caretaker = p.caretaker;
-	assignedDepartment = p.assignedDepartment;
+	physicalNumOfVisits = 2;
+	logicalNumOfVisits = 0;
+	visits = nullptr;
 }
 
 Patient::~Patient()
 {
-	delete[] purposeOfVisit;
+	for (int i = 0; i < logicalNumOfVisits; i++)
+	{
+		delete visits[i];
+	}
+	delete[] visits;
+}
+
+Visit* Patient::createVisit(char* purpose, const Date& arrival, Employee* caretaker, Department* dept)
+{
+	growVisitsIfNeeded();
+	visits[logicalNumOfVisits] = new Visit(this, purpose, arrival, caretaker, dept);
+	logicalNumOfVisits++;
+	return visits[logicalNumOfVisits - 1];
+}
+
+void Patient::growVisitsIfNeeded()
+{
+	if (logicalNumOfVisits == physicalNumOfVisits)
+	{
+		physicalNumOfVisits *= 2;
+		Visit** temp = new Visit * [physicalNumOfVisits];
+		for (int i = 0; i < logicalNumOfVisits; i++)
+		{
+			temp[i] = visits[i];
+		}
+		delete[] visits;
+		visits = temp;
+	}
 }

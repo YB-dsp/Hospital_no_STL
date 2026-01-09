@@ -28,9 +28,10 @@ private:
     // Research center (must be initialized with the hospital)
     ResearchCenter* researchCenter;
     
-	Doctor* doctors;  // arrays of COPIES of all hospital staff and patients
-	Nurse* nurses;      // we must implement methods to add to these arrays.
-	Patient* patients;
+	Doctor** doctors;  // arrays of COPIES of all hospital staff and patients
+	Nurse** nurses;      // we must implement methods to add to these arrays.
+	Patient** patients;
+	Visit** visits;
 
     // copy constructor and assignment operator are disabled
     Hospital(const Hospital&) = delete;

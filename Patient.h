@@ -14,14 +14,17 @@ private:
 	Visit** visits;
 	int logicalNumOfVisits;
 	int physicalNumOfVisits;
+	Department* assignedDepartment;
 
 public:
-    Patient(const char* name, Date bday, int id, Person::eGender gender);
+    Patient(const char* name, Date bday, int id, Person::eGender gender, Department* dept);
     Patient(Patient& p);
 	~Patient(); // d'tor
 
 	Visit* createVisit(const char* purpose, const Date& arrival, Employee* caretaker, Department* dept);
 	void growVisitsIfNeeded();
+	void changeAssignedDepartment(Department* dept);
+	Department* getAssignedDepartment();
 };
 
 #endif //__PATIENT_H

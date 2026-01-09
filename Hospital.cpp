@@ -48,7 +48,6 @@ Hospital::Hospital(const string& name)
 	physicalNumOfResearchers = 2;
 	researchers = new Researcher * [physicalNumOfResearchers];
 
-
     // Research center must be initialized during Hospital init
     // (Using hospital name + " Research Center")
     string rcName = name + " Research Center";
@@ -183,17 +182,17 @@ void Hospital::DisplayAllemployees()
 {
     cout << "Doctors in Hospital:" << endl;
     for (int i = 0; i < logicalNumOfDoctors; ++i) {
-        cout << " - " << doctors[i]->getName() << ", Speciality: " << doctors[i]->getSpeciality() << endl;
+        cout << " - " << doctors[i]->getName() << ", Work ID: " << doctors[i]->getWorkId() << ", Speciality: " << doctors[i]->getSpeciality() << endl;
     }
 
     cout << "Nurses in Hospital:" << endl;
     for (int i = 0; i < logicalNumOfNurses; ++i) {
-        cout << " - " << nurses[i]->getName() << ", Experience Years: " << nurses[i]->getExperienceYears() << endl;
+        cout << " - " << nurses[i]->getName() << ", Work ID: " << nurses[i]->getWorkId() << ", Experience Years: " << nurses[i]->getExperienceYears() << endl;
     }
 }
 void Hospital::addPatient(Patient* p)
 {
-	growDepartmentsIfNeeded();
+	growPatientsIfNeeded();
 	patients[logicalNumOfPatients] = new Patient(*p);
 	logicalNumOfPatients++;
 }
@@ -285,3 +284,31 @@ void Hospital::addArticleToResearcher(Researcher* r, const char* title, Date pub
 	r->addArticle(title, publisment, mag);
 }
 
+
+
+void Hospital::showDepartmentPatients(Department* dept)
+{
+   bool empty = true;
+   for (int i = 0; i < logicalNumOfPatients; i++)
+    {
+       
+        if (patients[i]->getAssignedDepartment() == dept)
+        {
+            cout << "Patient ID: " << patients[i]->getId() << ", Name: " << patients[i]->getName() << endl;
+            empty = false;
+        }   
+    }
+    if (empty == true)
+        {
+            cout<<"Department has no patients assigned."<<endl;
+        }
+}
+
+
+void Hospital::showResearchers()
+{
+    cout << "Researchers in Hospital:" << endl;
+    for (int i = 0; i < logicalNumOfResearchers; ++i) {
+        cout << " - " << researchers[i]->getName() << ", Work ID: " << researchers[i]->getWorkId() << endl;
+    }
+}

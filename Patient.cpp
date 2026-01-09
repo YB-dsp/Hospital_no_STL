@@ -1,11 +1,12 @@
 #include "Patient.h"
 #include "Visit.h"
 
-Patient::Patient(const char* name, Date bday, int id, Person::eGender gender): Person(name,bday,id,gender)
+Patient::Patient(const char* name, Date bday, int id, Person::eGender gender, Department* dept): Person(name,bday,id,gender)
 {
 	physicalNumOfVisits = 2;
 	logicalNumOfVisits = 0;
 	visits = new Visit* [physicalNumOfVisits];
+	assignedDepartment = dept;
 }
 
 Patient::Patient(Patient& p): Person(p)
@@ -13,6 +14,7 @@ Patient::Patient(Patient& p): Person(p)
 	physicalNumOfVisits = 2;
 	logicalNumOfVisits = 0;
 	visits = new Visit * [physicalNumOfVisits];
+	assignedDepartment = p.assignedDepartment;
 }
 
 Patient::~Patient()
@@ -46,3 +48,14 @@ void Patient::growVisitsIfNeeded()
 		visits = temp;
 	}
 }
+
+void Patient::changeAssignedDepartment(Department* dept)
+{
+	assignedDepartment = dept;
+}
+
+Department* Patient::getAssignedDepartment()
+{
+	return assignedDepartment;
+}
+

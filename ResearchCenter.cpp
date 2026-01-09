@@ -1,5 +1,6 @@
 #pragma warning (disable: 4996)
 #include "ResearchCenter.h"
+#include "Researcher.h"
 #include <cstring>
 
 ResearchCenter::ResearchCenter(const char* n)

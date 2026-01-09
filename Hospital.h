@@ -79,7 +79,7 @@ public:
 
     void addNurse(Nurse* nurse, Department* department);
 
-    void DisplayAllemployees();
+  
 	void addPatient(Patient* p);
 	void growPatientsIfNeeded();
     Patient* getPatientById(int id);
@@ -91,6 +91,9 @@ public:
 	Researcher* getResearcherById(int id);
 	void growResearchersIfNeeded();
 	void addArticleToResearcher(Researcher* r, const char* title, Date publisment, const char* mag);
+    void DisplayAllemployees();
+    void showDepartmentPatients(Department* dept);
+    void showResearchers();
 };
 
 #endif // HOSPITAL_H

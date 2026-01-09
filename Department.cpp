@@ -137,3 +137,4 @@ void Department::growNursesIfNeeded()
     delete[] nurses;
     nurses = temp;
 }
+

@@ -1,51 +1,298 @@
-#pragma warning (disable: 4996)
-
-#include <iostream>
 #include "Hospital.h"
+#include <iostream>
 
 using namespace std;
 
+// Forward declaration for the hard-coded data function
+void initHardCodedData(Hospital& h);
+
 int main()
 {
-    // Create hospital
-    Hospital h("Afeka Medical Center");
+    // Initialize the Hospital
+    Hospital h("Tel Aviv Medical Center");
 
-    cout << "Hospital created successfully.\n\n";
+    // --- STEP 1: Hard-Coded Data (Pre-loading the system) ---
+    initHardCodedData(h);
 
-    // Test hospital name
-    cout << "Hospital name: " << h.getHospitalName() << endl;
+    bool running = true;
+    int choice;
+    char buffer[256]; // Buffer for text inputs
 
-    // Test research center initialization
-    cout << "Research center: "
-         << h.getResearchCenter()->getName() << endl << endl;
+    // --- STEP 2: Interactive Menu ---
+    while (running)
+    {
+        cout << "\n======================================\n";
+        cout << "   HOSPITAL MANAGEMENT SYSTEM \n";
+        cout << "======================================\n";
+        cout << "1.  Add Department\n";
+        cout << "2.  Add Nurse\n";
+        cout << "3.  Add Doctor\n";
+        cout << "4.  Add Visit (Check Patient -> Add Visit)\n";
+        cout << "5.  Add Researcher\n";
+        cout << "6.  Add Article to Researcher\n";
+        cout << "7.  Show Patients in Department\n";
+        cout << "8.  Show All Medical Staff\n";
+        cout << "9.  Show All Researchers\n";
+        cout << "10. Search Patient by ID\n";
+        cout << "11. Exit\n";
+        cout << "Select option: ";
+        cin >> choice;
+        cin.ignore(); // Clean buffer
 
-    // Add departments (more than initial capacity = 2)
-    h.addDepartment("Emergency");
+        switch (choice)
+        {
+        case 1: // Add Department
+        {
+            cout << "Enter Department Name: ";
+            cin.getline(buffer, 255);
+            h.addDepartment(buffer);
+            break;
+        }
+        case 2: // Add Nurse
+        {
+            // You need to gather Nurse details here. 
+            // Assuming Nurse ctor: Nurse(name, id, yearsExp, ...)
+            cout << "Enter Name: "; cin.getline(buffer, 255);
+            int id, exp;
+            cout << "Enter ID: ";
+            cin >> id;
+            int gen;
+            cout << "Enter 0 for male, 1 for female: ";
+            cin >> gen;
+            cin.ignore();
+            cout << "Enter Years of Experience: ";
+            cin >> exp;
+            cin.ignore();
+
+            cout << "Enter Department Name to assign: ";
+            char deptName[100];
+            cin.getline(deptName, 99);
+
+            Department* dept = h.getDepartmentByName(deptName); // Needs to exist in Hospital
+            if (dept) {
+                // Creating new Nurse on heap (Hospital takes ownership via copy)
+                // Note: Add other necessary args for Person/Employee constructors
+                Nurse* n = new Nurse(buffer, Date(1, (Date::eMonth)1, 1990), id, (Person::eGender)gen, exp);
+                h.addNurse(n, dept);
+                delete n; // Clean up the temp object (Hospital made a copy)
+            }
+            else {
+                cout << "Department not found!\n";
+            }
+            break;
+        }
+        case 3: // Add Doctor
+        {
+            cout << "Enter Name: "; cin.getline(buffer, 20);
+            int id;
+            cout << "Enter ID: "; cin >> id;
+            cin.ignore();
+			int gen;
+            cout << "Enter 0 for male, 1 for female: ";
+            cin >> gen;
+            cin.ignore();
+            cout << "Enter Specialty: ";
+            char spec[100]; 
+            cin.getline(spec, 20);
+
+            cout << "Enter Department Name to assign: ";
+            char deptName[100]; cin.getline(deptName, 99);
+
+            Department* dept = h.getDepartmentByName(deptName);  // We need to add logic that check if department exists
+            if (dept) {
+                // Adjust constructor arguments to match your Person/Employee/Doctor classes
+                Doctor* d = new Doctor(buffer, Date(1, (Date::eMonth)1, 1980), id, (Person::eGender)gen, spec);
+                h.addDoctor(d, dept);
+                delete d; // Clean up temp
+            }
+            else {
+                cout << "Department not found!\n";
+            }
+            break;
+        }
+        case 4: // Add Visit (The Complex Logic)
+        {
+            int pID;
+            cout << "Enter Patient ID: ";
+            cin >> pID;
+            cin.ignore();
+
+            // 1. Check if patient exists
+            Patient* p = h.getPatientById(pID);
+
+            // 2. If NOT exists, create them
+            if (p == nullptr) {
+                cout << "Patient not found. Registering new patient...\n";
+                cout << "Enter Name: "; 
+                cin.getline(buffer, 255);
+                int gen;
+                cout << "Enter 0 for male, 1 for female: ";
+                cin >> gen;
+                cin.ignore();
+                // Add other Patient details (Date of birth, Gender, etc.)
+
+                // Create temp patient
+                Patient* newP = new Patient(buffer, Date(1, (Date::eMonth)1, 2000), pID, (Person::eGender)gen);
+                h.addPatient(newP);
+                delete newP; // Hospital made a copy
+
+                // Now retrieve the copy stored in Hospital
+                p = h.getPatientById(pID);
+            }
+
+            // 3. Add the Visit
+            cout << "-- Adding Visit Details --\n";
+            cout << "Purpose of Visit: "; cin.getline(buffer, 255);
+            cout << "Target Department: ";
+            char deptName[100]; cin.getline(deptName, 99);
+            Department* dept = h.getDepartmentByName(deptName);
+
+            if (dept) {
+                // In a real app, you'd find the employee by ID. 
+                // For now, passing nullptr or a specific logic is needed.
+                // Employee* caretaker = h.getEmployeeById(caretakerId); 
+
+                h.newVisit(p, buffer, Date(9, (Date::eMonth)1, 2026), nullptr, dept);
+                cout << "Visit added successfully.\n";
+            }
+            else {
+                cout << "Department not found!\n";
+            }
+            break;
+        }
+        case 5: // Add Researcher
+        {
+            cout << "Enter Name: "; cin.getline(buffer, 255);
+            int id; cout << "Enter ID: "; 
+            cin >> id;
+            cin.ignore();
+			int gen; 
+            cout << "Enter 0 for male, 1 for female: ";
+			cin >> gen;
+			cin.ignore();
+
+            Researcher* r = new Researcher(buffer, Date(1, (Date::eMonth)1, 1985), id, (Person::eGender)gen);
+            h.addResearcher(r);
+            delete r;
+            break;
+        }
+        case 6: // Add Article
+        {
+            int rId;
+            cout << "Enter Researcher ID: ";
+            cin >> rId;
+            cin.ignore(); // Clear newline from buffer
+
+            // 1. Find the Researcher pointer first
+            Researcher* r = h.getResearcherById(rId);
+
+            if (r != nullptr)
+            {
+                cout << "Article Title: ";
+                cin.getline(buffer, 255);
+
+                cout << "Magazine Name: ";
+                char mag[100];
+                cin.getline(mag, 99);
+
+                int d, m, y;
+                cout << "Enter Publication Date (Day Month Year): ";
+                cin >> d >> m >> y;
+                cin.ignore();
+
+                // 2. Call the function directly with the pointer and data
+                h.addArticleToResearcher(r, buffer, Date(d, (Date::eMonth)m, y), mag);
+                cout << "Article added successfully.\n";
+            }
+            else
+            {
+                cout << "Error: Researcher with ID " << rId << " not found.\n";
+            }
+            break;
+        }
+        case 7: // Show Patients in Dept
+        {
+            cout << "Enter Department Name: ";
+            cin.getline(buffer, 255);
+            Department* d = h.getDepartmentByName(buffer);
+            if (d) {
+                // You need to implement this in Department or use Hospital helper
+                // d->showPatients(); 
+                cout << "Feature requires Department::showPatients() implementation.\n";
+            }
+            break;
+        }
+        case 8: // Show Medical Staff
+            h.DisplayAllemployees();
+            break;
+        case 9: // Show Researchers
+            // Implement a display method in Hospital if missing
+            // h.showResearchers(); 
+            break;
+        case 10: // Search Patient
+        {
+            int id; cout << "Enter ID: "; cin >> id;
+            Patient* p = h.getPatientById(id);
+            if (p) {
+                // p->show();
+                cout << "Patient found: " << p->getName() << endl; // Assuming getName exists
+            }
+            else {
+                cout << "Patient not found.\n";
+            }
+            break;
+        }
+        case 11:
+            running = false;
+            cout << "Goodbye!\n";
+            break;
+        default:
+            cout << "Invalid option.\n";
+        }
+    }
+
+    return 0;
+}
+
+// --- Hard Coded Data Initialization ---
+void initHardCodedData(Hospital& h)
+{
+    // 1. Departments
     h.addDepartment("Cardiology");
     h.addDepartment("Neurology");
 
-    cout << "Added multiple departments.\n\n";
+    Department* cardio = h.getDepartmentByName("Cardiology");
+    Department* neuro = h.getDepartmentByName("Neurology");
 
-    // Print hospital full data
-    h.print();
+    // 2. Doctors
+    // (Name, Bday, ID, Specialty)
+    Doctor* d1 = new Doctor("Dr House", Date(15, (Date::eMonth)5, 1959), 101, (Person::eGender)0, "Diagnostics");
+    h.addDoctor(d1, cardio);
+    delete d1;
 
-    cout << "\nNumber of departments: "
-         << h.getDepartmentsCount() << endl;
+    Doctor* d2 = new Doctor("Dr. Strange", Date(11, (Date::eMonth)11, 1976), 102, (Person::eGender)0, "Surgery");
+    h.addDoctor(d2, neuro);
+    delete d2;
 
-    
-    h.addDepartment("Orthopedics");
-    h.addDepartment("Pediatrics");
-    h.addDepartment("Oncology");
+    // 3. Nurses
+    // (Name, Bday, ID, YearsExp)
+    Nurse* n1 = new Nurse("Nurse Joy", Date(1, (Date::eMonth)4, 1990), 201, (Person::eGender)1, 5);
+    h.addNurse(n1, cardio);
 
-    cout << "Added multiple departments.\n\n";
+    // 4. Researchers
+    Researcher* r1 = new Researcher("Prof. Oak", Date(1, (Date::eMonth)1, 1950), 301, (Person::eGender)1);
+    h.addResearcher(r1);
 
-    // Print hospital full data
-    h.print();
+    // 5. Article
+    h.addArticleToResearcher(r1, "Effects of Pokemon on Health", Date(10, (Date::eMonth)10, 2025), "Science Today");
 
-    cout << "\nNumber of departments: "
-         << h.getDepartmentsCount() << endl;
+    // 6. Patients & Visits
+    Patient* p1 = new Patient("Ash Ketchum", Date(22, (Date::eMonth)5, 1987), 999, (Person::eGender)0);
+    h.addPatient(p1);
 
-    cout << "\nProgram finished successfully.\n";
-
-    return 0;
+    // Retrieve the patient stored in system to add a visit
+    Patient* storedP1 = h.getPatientById(999);
+    if (storedP1 && cardio) {
+        h.newVisit(storedP1, "Chest Pain", Date(9, (Date::eMonth)1, 2026), nullptr, cardio);
+    }
 }

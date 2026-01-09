@@ -1,7 +1,7 @@
 #pragma warning (disable: 4996)
 #include "Person.h"
 
-Person::Person(char* n, Date bday, int id, eGender gender) :id(id) , birthDay(bday)
+Person::Person(const char* n, Date bday, int id, eGender gender) :id(id) , birthDay(bday)
 {
 	int L = strlen(n)+1;
 	name = new char[L];
@@ -13,6 +13,7 @@ Person::Person(Person& P) : id(P.id), birthDay(P.birthDay)
 {
 	name = new char[strlen(P.name) + 1];
 	strcpy(name, P.name);
+	this->gender = P.gender;
 }
 
 Person::~Person()

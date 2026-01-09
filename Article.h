@@ -16,7 +16,7 @@ private:
 	
 
 public:
-	Article(char* n, Date d, char* c);
+	Article(const char* n, Date d, const char* c);
 	void operator=(const Article& a);
 	Article(const Article& a);
 	~Article();

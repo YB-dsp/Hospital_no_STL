@@ -4,7 +4,7 @@
 #include <cstring>
 
 
-Doctor::Doctor(char* n, Date bday, int id, Person::eGender gender , char* spec, Department* dept) 
+Doctor::Doctor(const char* n, Date bday, int id, Person::eGender gender ,const char* spec, Department* dept) 
     : Employee(n, bday, id, gender)
 {
     Speciality = new char[strlen(spec) + 1];

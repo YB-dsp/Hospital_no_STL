@@ -1,7 +1,7 @@
 #pragma warning (disable: 4996)
 #include "Nurse.h"
 
-Nurse::Nurse(char* n, Date bday, int id, Person::eGender gender, int expYears, Department* d) :Employee(n, bday, id, gender)
+Nurse::Nurse(const char* n, Date bday, int id, Person::eGender gender, int expYears, Department* d) :Employee(n, bday, id, gender)
 {
 	experienceYears = expYears;
     dept = nullptr;

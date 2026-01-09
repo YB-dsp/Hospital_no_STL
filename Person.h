@@ -26,7 +26,7 @@ private:
 	
 	void operator=(Person& P); // block operator =
 protected:
-	Person(char* n, Date bday, int id , eGender gender);
+	Person(const char* n, Date bday, int id , eGender gender);
 	Person(Person& P);
 	~Person(); //d'tor
 

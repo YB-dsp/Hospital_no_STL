@@ -1,7 +1,7 @@
 #pragma warning (disable: 4996)
 #include "Researcher.h"
 
-Researcher::Researcher(char* n, Date bday, int id, Person::eGender gender)
+Researcher::Researcher(const char* n, Date bday, int id, Person::eGender gender)
     : Employee(n, bday, id, gender) 
 {
     logicalNumOfArticles = 0;
@@ -29,6 +29,14 @@ Researcher::~Researcher()
     delete[] articles; 
 }
 
+void Researcher::addArticle(const char* title, Date publishment, const char* mag)
+{
+    growArticlesIfNeeded();
+
+	articles[logicalNumOfArticles] = new Article(title, publishment, mag);
+    logicalNumOfArticles++;
+}
+
 void Researcher::growArticlesIfNeeded()
 {
     if (logicalNumOfArticles < physicalNumOfArticles)
@@ -44,12 +52,4 @@ void Researcher::growArticlesIfNeeded()
 
     delete[] articles;
     articles = temp;
-}
-
-void Researcher::addArticle(Article* a)
-{
-    growArticlesIfNeeded();
-
-    articles[logicalNumOfArticles] = a;
-    logicalNumOfArticles++;
 }

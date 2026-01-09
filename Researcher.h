@@ -8,7 +8,7 @@ using namespace std;
 #include "Employee.h"
 #include "Article.h"
 
-class Researcher : protected Employee
+class Researcher : public Employee
 {
 private:
 	int logicalNumOfArticles;
@@ -18,11 +18,11 @@ private:
 	void growArticlesIfNeeded();
 
 public:
-	Researcher(char* n, Date bday, int id, Person::eGender gender);
+	Researcher(const char* n, Date bday, int id, Person::eGender gender);
 	Researcher(Researcher& r);
 	~Researcher();
 
-	void addArticle(Article* a);
+	void addArticle(const char* title, Date publishment, const char* mag);
 };
 
 #endif //__RESEARCHER_H             

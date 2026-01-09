@@ -13,7 +13,7 @@ private:
 
 	
 protected:
-	Employee(char* n, Date bday, int id, eGender gender);
+	Employee(const char* n, Date bday, int id, eGender gender);
 	Employee(Employee& E);
 public:
 	int getWorkId();

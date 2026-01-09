@@ -3,7 +3,7 @@
 
 int Employee::workerCnt = 0;
 
-Employee::Employee(char* n, Date bday, int id, eGender gender) : Person(n, bday, id, gender)
+Employee::Employee(const char* n, Date bday, int id, eGender gender) : Person(n, bday, id, gender)
 {
 	workId = workerCnt++; 
 }

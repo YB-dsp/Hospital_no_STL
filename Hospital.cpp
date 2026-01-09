@@ -75,6 +75,16 @@ int Hospital::getDepartmentsCount() const
     return logicalNumOfDepartments;
 }
 
+Department* Hospital::getDepartmentByName(const char* name) const
+{
+    for (int i = 0; i < logicalNumOfDepartments; ++i)
+    {
+        if (strcmp(departments[i]->getName(), name) == 0)
+            return departments[i];
+	}
+    return nullptr;
+}
+
 // Setter
 void Hospital::setHospitalName(const string& name)
 {
@@ -204,7 +214,7 @@ Patient* Hospital::getPatientById(int id)
 	return nullptr;
 }
 
-void Hospital::newVisit(Patient* p, char* purpose, const Date& arrival, Employee* caretaker, Department* dept)
+void Hospital::newVisit(Patient* p,const char* purpose, const Date& arrival, Employee* caretaker, Department* dept)
 {
 	growVisitsIfNeeded();
 	visits[logicalNumOfVisits] = p->createVisit(purpose, arrival, caretaker, dept);
@@ -224,3 +234,43 @@ void Hospital::growVisitsIfNeeded()
         visits = temp;
 	}
 }
+
+void Hospital::addResearcher(Researcher* r)
+{
+	growResearchersIfNeeded();
+	researchers[logicalNumOfResearchers] = new Researcher(*r);
+	logicalNumOfResearchers++;
+}
+
+Researcher* Hospital::getResearcherById(int id)
+{
+    for (int i = 0; i < logicalNumOfResearchers; i++)
+    {
+        if(researchers[i]->getId() == id)
+        {
+            return researchers[i];
+        }
+	}
+    return nullptr;
+}
+
+void Hospital::growResearchersIfNeeded()
+{
+    if (logicalNumOfResearchers == physicalNumOfResearchers)
+    {
+        physicalNumOfResearchers *= 2;
+        Researcher** temp = new Researcher * [physicalNumOfResearchers];
+        for (int i = 0; i < logicalNumOfResearchers; i++)
+        {
+            temp[i] = researchers[i];
+        }
+        delete[] researchers;
+		researchers = temp;
+    }
+}
+
+void Hospital::addArticleToResearcher(Researcher* r, const char* title, Date publisment, const char* mag)
+{
+	r->addArticle(title, publisment, mag);
+}
+

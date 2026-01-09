@@ -38,6 +38,9 @@ private:
 	Visit** visits;
 	int logicalNumOfVisits;
 	int physicalNumOfVisits;
+    Researcher** researchers;
+    int logicalNumOfResearchers;
+	int physicalNumOfResearchers;
 
     // copy constructor and assignment operator are disabled
     Hospital(const Hospital&) = delete;
@@ -57,6 +60,7 @@ public:
     const ResearchCenter* getResearchCenter() const;
 
     int getDepartmentsCount() const;
+	Department* getDepartmentByName(const char* name) const;
 
     // Setter
     void setHospitalName(const string& name);
@@ -80,8 +84,13 @@ public:
 	void growPatientsIfNeeded();
     Patient* getPatientById(int id);
 
-	void newVisit(Patient* p, char* purpose, const Date& arrival, Employee* caretaker, Department* dept);
+	void newVisit(Patient* p, const char* purpose, const Date& arrival, Employee* caretaker, Department* dept);
 	void growVisitsIfNeeded();
+
+	void addResearcher(Researcher* r);
+	Researcher* getResearcherById(int id);
+	void growResearchersIfNeeded();
+	void addArticleToResearcher(Researcher* r, const char* title, Date publisment, const char* mag);
 };
 
 #endif // HOSPITAL_H

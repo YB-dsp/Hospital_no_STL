@@ -12,7 +12,7 @@ class Doctor : public Employee
         char* Speciality;
         Department* dept;
     public:
-        Doctor(char* n, Date bday, int id, Person::eGender gender, char* spec, Department* dept = nullptr);  // c'tor
+        Doctor(const char* n, Date bday, int id, Person::eGender gender, const char* spec, Department* dept = nullptr);  // c'tor
         Doctor(Doctor& doc);
         ~Doctor(); //d'tor
         

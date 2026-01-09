@@ -1,7 +1,7 @@
 #include "Patient.h"
 #include "Visit.h"
 
-Patient::Patient(char* name, Date bday, int id, Person::eGender gender): Person(name,bday,id,gender)
+Patient::Patient(const char* name, Date bday, int id, Person::eGender gender): Person(name,bday,id,gender)
 {
 	physicalNumOfVisits = 2;
 	logicalNumOfVisits = 0;
@@ -24,7 +24,7 @@ Patient::~Patient()
 	delete[] visits;
 }
 
-Visit* Patient::createVisit(char* purpose, const Date& arrival, Employee* caretaker, Department* dept)
+Visit* Patient::createVisit(const char* purpose, const Date& arrival, Employee* caretaker, Department* dept)
 {
 	growVisitsIfNeeded();
 	visits[logicalNumOfVisits] = new Visit(this, purpose, arrival, caretaker, dept);

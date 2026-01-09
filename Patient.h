@@ -16,11 +16,11 @@ private:
 	int physicalNumOfVisits;
 
 public:
-    Patient(char* name, Date bday, int id, Person::eGender gender);
+    Patient(const char* name, Date bday, int id, Person::eGender gender);
     Patient(Patient& p);
 	~Patient(); // d'tor
 
-	Visit* createVisit(char* purpose, const Date& arrival, Employee* caretaker, Department* dept);
+	Visit* createVisit(const char* purpose, const Date& arrival, Employee* caretaker, Department* dept);
 	void growVisitsIfNeeded();
 };
 

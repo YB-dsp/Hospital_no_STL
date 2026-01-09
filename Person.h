@@ -11,6 +11,10 @@ class Person
 {
 public:
 	enum eGender { MALE, FEMALE };
+	int getId();
+	const char* getName();
+	eGender getGender();
+	const Date getBirthDay();
 
 private:
 	char* name;
@@ -27,10 +31,6 @@ protected:
 	~Person(); //d'tor
 
 	void setName(char* n);
-	char* getName();
-	const int getId();
-	eGender getGender();
-	const Date getBirthDay();
 };
 
 #endif //__PERSON_H

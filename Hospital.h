@@ -22,8 +22,10 @@ private:
     Department** departments;
     int physicalNumOfDepartments;
     int logicalNumOfDepartments;
-
-
+    int physicalNumOfDoctors;
+    int logicalNumOfDoctors;
+    int physicalNumOfNurses;
+    int logicalNumOfNurses;
 
     // Research center (must be initialized with the hospital)
     ResearchCenter* researchCenter;
@@ -60,6 +62,16 @@ public:
 
     // Optional: print helper
     void print() const;
+
+    void growNursesIfNeeded();
+
+    void growDoctorsIfNeeded();
+
+    void addDoctor(Doctor* doc, Department* department);
+
+    void addNurse(Nurse* nurse, Department* department);
+
+    void DisplayAllemployees();
 };
 
 #endif // HOSPITAL_H

@@ -30,6 +30,14 @@ Hospital::Hospital(const string& name)
     physicalNumOfDepartments = 2;
     departments = new Department*[physicalNumOfDepartments];
 
+    logicalNumOfDoctors = 0;
+    physicalNumOfDoctors = 2;
+    doctors = new Doctor*[physicalNumOfDoctors];
+
+    logicalNumOfNurses = 0;
+    physicalNumOfNurses = 2;
+    nurses = new Nurse*[physicalNumOfNurses];
+
     // Research center must be initialized during Hospital init
     // (Using hospital name + " Research Center")
     string rcName = name + " Research Center";
@@ -99,4 +107,66 @@ void Hospital::print() const
     cout << "Departments (" << logicalNumOfDepartments << "):" << endl;
     for (int i = 0; i < logicalNumOfDepartments; ++i)
         cout << " - " << departments[i]->getName() << endl;
+}
+
+
+void Hospital::growDoctorsIfNeeded()
+{
+    if (logicalNumOfDoctors < physicalNumOfDoctors)
+        return;
+
+    physicalNumOfDoctors *= 2;
+
+    Doctor** temp = new Doctor * [physicalNumOfDoctors];
+    for (int i = 0; i < logicalNumOfDoctors; ++i)
+        temp[i] = doctors[i];
+
+    delete[] doctors;
+    doctors = temp;
+}
+
+
+    void Hospital:: addDoctor(Doctor* doc, Department* department) 
+{
+    growDoctorsIfNeeded();
+    doctors[logicalNumOfDoctors] = new Doctor(*doc); // Create a copy of the doctor
+    logicalNumOfDoctors++;
+    if (department != nullptr)
+    doctors[logicalNumOfDoctors - 1]->setDepartment(department);
+}
+void Hospital::growNursesIfNeeded()
+{
+    if (logicalNumOfNurses < physicalNumOfNurses)
+        return;
+
+    physicalNumOfNurses *= 2;
+
+    Nurse** temp = new Nurse * [physicalNumOfNurses];
+    for (int i = 0; i < logicalNumOfNurses; ++i)
+        temp[i] = nurses[i];
+
+    delete[] nurses;
+    nurses = temp;
+}
+
+    void Hospital:: addNurse(Nurse* nurse, Department* department) 
+{
+    growNursesIfNeeded();
+    nurses[logicalNumOfNurses] = new Nurse(*nurse); // Create a copy of the nurse
+    logicalNumOfNurses++;
+    if (department != nullptr)
+        nurses[logicalNumOfNurses - 1]->setDepartment(department);
+}
+
+void Hospital::DisplayAllemployees()
+{
+    cout << "Doctors in Hospital:" << endl;
+    for (int i = 0; i < logicalNumOfDoctors; ++i) {
+        cout << " - " << doctors[i]->getName() << ", Speciality: " << doctors[i]->getSpeciality() << endl;
+    }
+
+    cout << "Nurses in Hospital:" << endl;
+    for (int i = 0; i < logicalNumOfNurses; ++i) {
+        cout << " - " << nurses[i]->getName() << ", Experience Years: " << nurses[i]->getExperienceYears() << endl;
+    }
 }

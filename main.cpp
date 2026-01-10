@@ -62,8 +62,6 @@ int main()
         }
         case 2: // Add Nurse
         {
-            // You need to gather Nurse details here. 
-            // Assuming Nurse ctor: Nurse(name, id, yearsExp, ...)
             cout << "Enter Name: "; cin.getline(buffer, 255);
             int id, exp;
             cout << "Enter ID: ";
@@ -80,10 +78,8 @@ int main()
             char deptName[100];
             cin.getline(deptName, 99);
 
-            Department* dept = h.getDepartmentByName(deptName); // Needs to exist in Hospital
+            Department* dept = h.getDepartmentByName(deptName); 
             if (dept) {
-                // Creating new Nurse on heap (Hospital takes ownership via copy)
-                // Note: Add other necessary args for Person/Employee constructors
                 Nurse* n = new Nurse(buffer, Date(1, (Date::eMonth)1, 1990), id, (Person::eGender)gen, exp);
                 h.addNurse(n, dept);
 				cout << "Nurse added successfully.\n";
@@ -112,7 +108,7 @@ int main()
             char deptName[100];
             cin.getline(deptName, 99);
 
-            Department* dept = h.getDepartmentByName(deptName);  // We need to add logic that check if department exists
+            Department* dept = h.getDepartmentByName(deptName);  
             if (dept) {
                 Doctor* d = new Doctor(buffer, Date(1, (Date::eMonth)1, 1980), id, (Person::eGender)gen, spec);
                 h.addDoctor(d, dept);
@@ -123,7 +119,7 @@ int main()
             }
             break;
         }
-        case 4: // Add Visit (The Complex Logic)
+        case 4: // Add Visit 
         {
             int pID;
             cout << "Enter Patient ID: ";
@@ -145,7 +141,7 @@ int main()
                 cout << "Enter Department Name to assign: ";
                 char deptName[100]; 
                 cin.getline(deptName, 99);
-                Department* dept = h.getDepartmentByName(deptName);  // We need to add logic that check if department exists
+                Department* dept = h.getDepartmentByName(deptName);  
                 if (!dept) {
                     cout << "Department not found!, action falied\n";
                     break;
@@ -207,7 +203,7 @@ int main()
         case 6: // Add Article
         {
             int rId;
-            cout << "Enter Researcher ID: ";
+            cout << "Enter Researcher workID: ";
             cin >> rId;
             cin.ignore(); // Clear newline from buffer
 
@@ -234,7 +230,7 @@ int main()
             }
             else
             {
-                cout << "Error: Researcher with ID " << rId << " not found.\n";
+                cout << "Error: Researcher with workID " << rId << " not found.\n";
             }
             break;
         }

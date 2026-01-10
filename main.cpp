@@ -42,11 +42,10 @@ int main()
         cout << "6.  Add Article to Researcher\n";
         cout << "7.  Show Patients in Department\n";
         cout << "8.  Show All Medical Staff\n";
-        cout << "9.  Show All Researchers\n";
+        cout << "9.  Show Researchers in Research Center\n";
         cout << "10. Search Patient by ID\n";
-        cout << "11. Show Researchers in Research Center\n";
-		cout << "12. Test << operator\n";
-        cout << "13. Exit\n";
+		cout << "11. Test << operator\n";
+        cout << "12. Exit\n";
         cout << "Select option: ";
         cin >> choice;
         cin.ignore(); // Clean buffer
@@ -253,7 +252,7 @@ int main()
             h.DisplayAllemployees();
             break;
 
-        case 9: 
+		case 9: // Show Researchers in Research Center
              h.showResearchers(); 
             break;
 
@@ -270,10 +269,7 @@ int main()
             }
             break;
         }
-        case 11: // Show Researchers in Research Center
-            h.showResearchers();
-            break;
-		case 12: // Ostream Operator Test
+		case 11: // Ostream Operator Test
         {
             // Create dummy objects
             Date d(17, (Date::eMonth)8, 2025);
@@ -291,7 +287,7 @@ int main()
             break;
         }
 
-        case 13: // Exit
+        case 12: // Exit
             running = false;
             cout << "Goodbye!\n";
             break;

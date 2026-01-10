@@ -1,3 +1,13 @@
+/*=================================================================================================*/
+/*=================================================================================================*/
+/*=====|/^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\|======*/
+/*=====||                        OOP PROJECT - HOSPITAL DATABASE                           ||======*/
+/*=====||           Authors: Yaniv Blau - 207106121 , Eldar Saltoun - 207437351            ||======*/
+/*=====||                                                                                  ||======*/
+/*=====|\__________________________________________________________________________________/|======*/
+/*=================================================================================================*/
+/*=================================================================================================*/
+
 #include "Hospital.h"
 #include <iostream>
 
@@ -35,7 +45,8 @@ int main()
         cout << "9.  Show All Researchers\n";
         cout << "10. Search Patient by ID\n";
         cout << "11. Show Researchers in Research Center\n";
-        cout << "12. Exit\n";
+		cout << "12. Test << operator\n";
+        cout << "13. Exit\n";
         cout << "Select option: ";
         cin >> choice;
         cin.ignore(); // Clean buffer
@@ -75,10 +86,11 @@ int main()
                 // Note: Add other necessary args for Person/Employee constructors
                 Nurse* n = new Nurse(buffer, Date(1, (Date::eMonth)1, 1990), id, (Person::eGender)gen, exp);
                 h.addNurse(n, dept);
+				cout << "Nurse added successfully.\n";
                 delete n; // Clean up the temp object (Hospital made a copy)
             }
             else {
-                cout << "Department not found!\n";
+                cout << "Department not found! Action falied!\n";
             }
             break;
         }
@@ -152,19 +164,27 @@ int main()
             cout << "-- Adding Visit Details --\n";
             cout << "Purpose of Visit: "; cin.getline(buffer, 255);
             cout << "Target Department: ";
-            char deptName[100]; cin.getline(deptName, 99);
+            char deptName[100]; 
+            cin.getline(deptName, 99);
             Department* dept = h.getDepartmentByName(deptName);
+			cout << "Enter Caretaker WorkID: ";
+			int caretakerId;
+            cin >> caretakerId;
+			cin.ignore();
+            Employee* caretaker = h.getEmployeeById(caretakerId); 
 
             if (dept != p->getAssignedDepartment())
-             {
+            {
                     cout << "Warning: Patient is not assigned to this department. Changing assigned department.\n";
                     p->changeAssignedDepartment(dept);
-                // In a real app, you'd find the employee by ID. 
-                // For now, passing nullptr or a specific logic is needed.
-                // Employee* caretaker = h.getEmployeeById(caretakerId); 
             }
-                h.newVisit(p, buffer, Date(9, (Date::eMonth)1, 2026), nullptr, dept);
-                cout << "Visit added successfully.\n";
+			if (caretaker == nullptr)
+            {
+                cout << "Caretaker with WorkID " << caretakerId << " not found. Action failed.\n";
+                break;
+            }
+            h.newVisit(p, buffer, Date(9, (Date::eMonth)1, 2026), caretaker, dept);
+            cout << "Visit added successfully.\n";
             
             break;
         }
@@ -257,8 +277,25 @@ int main()
         case 11: // Show Researchers in Research Center
             h.showResearchers();
             break;
+		case 12: // Ostream Operator Test
+        {
+            // Create dummy objects
+            Date d(17, (Date::eMonth)8, 2025);
+            Article art("AI Research", d, "Tech Weekly");
+            Doctor doc("Dr. Who", Date(1, (Date::eMonth)1, 1980), 111, (Person::eGender)0, "none");
 
-        case 12: // Exit
+
+
+            // Test the operator
+            cout << "Testing Date output: " << d << endl;
+            cout << "Testing Article output: " << art << endl;
+			cout << "Testing Employee output: " << doc << endl;
+
+
+            break;
+        }
+
+        case 13: // Exit
             running = false;
             cout << "Goodbye!\n";
             break;
@@ -300,7 +337,7 @@ void initHardCodedData(Hospital& h)
     
     // 2. Use operator to assign to Cardiology
     if (cardio) {
-        *cardio += *d4; 
+        *cardio += d4; 
     }
     
     // 3. Add to hospital so they appear in lists
@@ -321,7 +358,7 @@ void initHardCodedData(Hospital& h)
     // --- TEST 4: Department += Nurse (NEW!) ---
     Nurse* n3 = new Nurse("Nurse DeptOp", Date(10, (Date::eMonth)10, 1998), 203, (Person::eGender)1, 2);
     if (cardio) {
-        *cardio += *n3;
+        *cardio += n3;
     }
     h += *n3;
     delete n3;

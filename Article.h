@@ -22,7 +22,8 @@ public:
 	~Article();
 	const char* getTitle() const;
 	Date getDateOfPublishment() const;
-	
+	const char* getMagazine() const { return magazine; }
+	friend ostream& operator<<(ostream& os, Article art);
 };
 
 #endif //__ARTICLE_H

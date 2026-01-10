@@ -66,7 +66,8 @@ void Researcher::showResearcherArticles()
         {
             cout << " - " << articles[i]->getTitle() << ", Published on: ";
             Date pubDate = articles[i]->getDateOfPublishment();
-            cout << pubDate.getDay() << "/" << pubDate.getMonth() << "/" << pubDate.getYear() << endl;
+            cout << pubDate.getDay() << "/" << pubDate.getMonth() << "/" << pubDate.getYear();
+			cout << " in " << articles[i]->getMagazine() << endl;
         }
 
     }

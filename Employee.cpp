@@ -17,3 +17,9 @@ int Employee::getWorkId()
 {
 	return workId;
 }
+
+ostream& operator<<(ostream& os, Employee& emp)
+{
+	os << "Employee Name: " << emp.getName() << ", Work ID: " << emp.getWorkId();
+	return os;
+}

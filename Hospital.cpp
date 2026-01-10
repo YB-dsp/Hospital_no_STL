@@ -146,13 +146,14 @@ void Hospital::growDoctorsIfNeeded()
 }
 
 
-    void Hospital:: addDoctor(Doctor* doc, Department* department) 
+void Hospital:: addDoctor(Doctor* doc, Department* department) 
 {
     growDoctorsIfNeeded();
     doctors[logicalNumOfDoctors] = new Doctor(*doc); // Create a copy of the doctor
     logicalNumOfDoctors++;
     if (department != nullptr)
-    doctors[logicalNumOfDoctors - 1]->setDepartment(department);
+		*department += doctors[logicalNumOfDoctors-1];
+    //doctors[logicalNumOfDoctors - 1]->setDepartment(department);
 }
 void Hospital::growNursesIfNeeded()
 {
@@ -182,12 +183,20 @@ void Hospital::DisplayAllemployees()
 {
     cout << "Doctors in Hospital:" << endl;
     for (int i = 0; i < logicalNumOfDoctors; ++i) {
-        cout << " - " << doctors[i]->getName() << ", Work ID: " << doctors[i]->getWorkId() << ", Speciality: " << doctors[i]->getSpeciality() << endl;
+        cout << " - " << doctors[i]->getName() << ", Work ID: " << doctors[i]->getWorkId() << ", Speciality: " << doctors[i]->getSpeciality() << ", department:";
+        if(doctors[i]->getDepartment())
+            cout << doctors[i]->getDepartment()->getName() << endl;
+        else
+			cout << "None" << endl;
     }
 
     cout << "Nurses in Hospital:" << endl;
     for (int i = 0; i < logicalNumOfNurses; ++i) {
-        cout << " - " << nurses[i]->getName() << ", Work ID: " << nurses[i]->getWorkId() << ", Experience Years: " << nurses[i]->getExperienceYears() << endl;
+        cout << " - " << nurses[i]->getName() << ", Work ID: " << nurses[i]->getWorkId() << ", Experience Years: " << nurses[i]->getExperienceYears() << ", department:";
+		if (nurses[i]->getDepartment())
+            cout << nurses[i]->getDepartment()->getName() << endl;
+		else
+			cout << "None" << endl;
     }
 }
 void Hospital::addPatient(Patient* p)
@@ -222,6 +231,25 @@ Patient* Hospital::getPatientById(int id)
         }
     }
 	return nullptr;
+}
+
+Employee* Hospital::getEmployeeById(int workId)
+{
+    for (int i = 0; i < logicalNumOfDoctors; i++)
+    {
+        if (doctors[i]->getWorkId() == workId)
+        {
+            return doctors[i];
+        }
+    }
+    for(int i = 0; i < logicalNumOfNurses; i++)
+    {
+        if (nurses[i]->getWorkId() == workId)
+        {
+            return nurses[i];
+        }
+	}
+    return nullptr;
 }
 
 void Hospital::newVisit(Patient* p,const char* purpose, const Date& arrival, Employee* caretaker, Department* dept)

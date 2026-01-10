@@ -83,6 +83,7 @@ public:
 	void addPatient(Patient* p);
 	void growPatientsIfNeeded();
     Patient* getPatientById(int id);
+	Employee* getEmployeeById(int workId);
 
 	void newVisit(Patient* p, const char* purpose, const Date& arrival, Employee* caretaker, Department* dept);
 	void growVisitsIfNeeded();

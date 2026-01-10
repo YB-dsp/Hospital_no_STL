@@ -19,6 +19,7 @@ public:
 	int getYear() const;
 	void setDate(int d = 1, eMonth m = (eMonth)1, int y = 2025);
 	void setDate(Date& d);
+	friend ostream& operator<<(ostream& os, const Date& date);
 
 
 private:

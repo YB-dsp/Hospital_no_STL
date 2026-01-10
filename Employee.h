@@ -17,6 +17,8 @@ protected:
 	Employee(Employee& E);
 public:
 	int getWorkId();
+	friend ostream& operator<<(ostream& os, Employee& emp);
+	
 };
 
 

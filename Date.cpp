@@ -51,3 +51,10 @@ int Date::getYear() const
 {
 	return year;
 }
+
+ostream& operator<<(ostream& os, const Date& date)
+{
+	const char* months[] = { "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December" };
+	os << months[date.month-1] << " " << date.day << ", " << date.year;
+	return os;
+}

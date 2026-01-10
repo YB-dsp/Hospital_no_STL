@@ -77,6 +77,17 @@ void Department::removeNurse(Nurse* theNurse)
     }
 }
 
+Department& Department::operator+=(Doctor* doctor)
+{
+	addDoctor(doctor);
+	return *this;
+}
+Department& Department::operator+=(Nurse* nurse)
+{
+    addNurse(nurse);
+    return *this;
+}
+
 int Department::doctorExists(Doctor* theDoc)
 {
     if(theDoc!=nullptr)
@@ -136,18 +147,5 @@ void Department::growNursesIfNeeded()
 
     delete[] nurses;
     nurses = temp;
-}
-
-const Department& Department::operator+=(Doctor& doctor)
-{
-    // We use '&doctor' because your function expects a pointer (Doctor*)
-    addDoctor(&doctor); 
-    return *this; // Return the department to allow chaining
-}
-
-const Department& Department::operator+=(Nurse& nurse)
-{
-    addNurse(&nurse); 
-    return *this;
 }
 

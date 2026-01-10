@@ -39,3 +39,9 @@ Date Article::getDateOfPublishment() const
 {
 	return dateOfPublishment;
 }
+
+ostream& operator<<(ostream& os, Article art)
+{
+	os << "Title: " << art.title << ", Magazine: " << art.magazine << ", Date of Publishment: " << art.dateOfPublishment;
+	return os;
+}

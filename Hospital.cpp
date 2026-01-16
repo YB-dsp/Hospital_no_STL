@@ -165,12 +165,31 @@ void Hospital:: addDoctor(Doctor* doc, Department* department)
 void Hospital::DisplayAllemployees()
 {
     cout << "Doctors in Hospital:" << endl;
+	
     for (int i = 0; i < logicalNumOfEmployees; ++i) {
-        cout << " - " << dynamic_cast<Doctor*>(med_Employees[i])->getName() << ", Work ID: " << med_Employees[i]->getWorkId() << endl;
+        Doctor* temp = dynamic_cast<Doctor*>(med_Employees[i]);
+        if (temp)
+        {
+            cout << " - " << (temp)->getName() << ", Work ID: " << temp->getWorkId() << ", Gender: " <<
+                med_Employees[i]->getGender() << ", Speciality: " << dynamic_cast<Doctor*>(temp)->getSpeciality() << ", Department: ";
+            if (temp->getDepartment())
+                cout << temp->getDepartment()->getName() << endl;
+            else
+                cout << " None." << endl;
+        }
     }
     cout << "Nurses in Hospital:" << endl;
     for (int i = 0; i < logicalNumOfEmployees; ++i) {
-        cout << " - " << dynamic_cast<Nurse*>(med_Employees[i])->getName() << ", Work ID: " << med_Employees[i]->getWorkId() << endl;
+        Nurse* temp = dynamic_cast<Nurse*>(med_Employees[i]);
+        if (temp)
+        {
+            cout << " - " << temp->getName() << ", Work ID: " << temp->getWorkId() << ", Gender: " <<
+                temp->getGender() << ", Experience: " << temp->getExperienceYears() << " years, Department: ";
+            if (temp->getDepartment())
+                cout << temp->getDepartment()->getName() << endl;
+            else
+                cout << " None." << endl;
+        }
     }
     
 }

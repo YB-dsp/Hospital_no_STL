@@ -1,7 +1,7 @@
 #pragma warning (disable: 4996)
 #include "Researcher.h"
 
-Researcher::Researcher(const char* n, Date bday, int id, Person::eGender gender)
+Researcher::Researcher(const char* n, const Date& bday, int id, Person::eGender gender)
     : Employee(n, bday, id, gender) 
 {
     logicalNumOfArticles = 0;

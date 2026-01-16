@@ -130,6 +130,7 @@
     <ClInclude Include="Date.h" />
     <ClInclude Include="Department.h" />
     <ClInclude Include="Doctor.h" />
+    <ClInclude Include="DoctoResearcher.h" />
     <ClInclude Include="Employee.h" />
     <ClInclude Include="Hospital.h" />
     <ClInclude Include="Nurse.h" />
@@ -144,6 +145,7 @@
     <ClCompile Include="Date.cpp" />
     <ClCompile Include="Department.cpp" />
     <ClCompile Include="Doctor.cpp" />
+    <ClCompile Include="DoctoResearcher.cpp" />
     <ClCompile Include="Employee.cpp" />
     <ClCompile Include="Hospital.cpp" />
     <ClCompile Include="main.cpp" />

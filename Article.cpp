@@ -1,7 +1,7 @@
 #pragma warning (disable: 4996)
 #include "Article.h"
 
-Article::Article(const char* n, Date d,const char* mag)
+Article::Article(const char* n, const Date& d,const char* mag)
 {
 	title = new char[strlen(n) + 1]; 
 	strcpy(title, n);

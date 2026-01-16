@@ -1,7 +1,7 @@
 #include "Patient.h"
 #include "Visit.h"
 
-Patient::Patient(const char* name, Date bday, int id, Person::eGender gender, Department* dept): Person(name,bday,id,gender)
+Patient::Patient(const char* name, const Date& bday, int id, Person::eGender gender, Department* dept): Person(name,bday,id,gender)
 {
 	physicalNumOfVisits = 2;
 	logicalNumOfVisits = 0;

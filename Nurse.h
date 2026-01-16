@@ -16,7 +16,7 @@ private:
 	Department* dept;
 
 public:
-	Nurse(const char* n, Date bday, int id, Person::eGender gender, int expYears, Department* d = nullptr);
+	Nurse(const char* n, const Date& bday, int id, Person::eGender gender, int expYears, Department* d = nullptr);
 	Nurse(Nurse& n);
 	
 	int getExperienceYears();

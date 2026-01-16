@@ -8,6 +8,7 @@
 #include "Employee.h"
 #include "Researcher.h"
 #include "ResearchCenter.h"
+#include "DoctoResearcher.h"
 #include <string>
 #include <iostream>
 
@@ -88,6 +89,9 @@ public:
 
 	void addResearcher(Researcher* r);
 	Researcher* getResearcherById(int workId);
+
+    void addDoctoResearcher(DoctoResearcher* docRes, Department* dept);
+
 	void growResearchersIfNeeded();
 	void addArticleToResearcher(Researcher* r, const char* title, Date publisment, const char* mag);
     void DisplayAllemployees();

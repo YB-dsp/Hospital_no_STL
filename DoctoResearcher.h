@@ -16,6 +16,7 @@ public:
     char* getSpeciality();
     void setDepartment(Department* newDept);
     Department* getDepartment();
+   
 };
 
 #endif //__DOCTORESEARCER_H

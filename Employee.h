@@ -15,6 +15,7 @@ private:
 protected:
 	Employee(const char* n, const Date& bday, int id, eGender gender);
 	Employee(Employee& E);
+	virtual ~Employee() = default; // d'tor
 public:
 	int getWorkId();
 	friend ostream& operator<<(ostream& os, Employee& emp);

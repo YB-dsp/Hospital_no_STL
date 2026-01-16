@@ -22,16 +22,15 @@ private:
     Department** departments;
     int physicalNumOfDepartments;
     int logicalNumOfDepartments;
-    int physicalNumOfDoctors;
-    int logicalNumOfDoctors;
-    int physicalNumOfNurses;
-    int logicalNumOfNurses;
+
 
     // Research center (must be initialized with the hospital)
     ResearchCenter* researchCenter;
     
-	Doctor** doctors;  // arrays of COPIES of all hospital staff and patients
-	Nurse** nurses;      // we must implement methods to add to these arrays.
+	Employee** med_Employees; // array of all medical employees (nurses + doctors), will use dynamic cast to identify type or use methods
+    int logicalNumOfEmployees;
+    int physicalNumOfEmployees;
+
 	Patient** patients;
 	int logicalNumOfPatients;
 	int physicalNumOfPatients;
@@ -71,9 +70,8 @@ public:
     // Optional: print helper
     void print() const;
 
-    void growNursesIfNeeded();
+    void growMedEmployeesIfNeeded();
 
-    void growDoctorsIfNeeded();
 
     void addDoctor(Doctor* doc, Department* department);
 
@@ -89,7 +87,7 @@ public:
 	void growVisitsIfNeeded();
 
 	void addResearcher(Researcher* r);
-	Researcher* getResearcherById(int id);
+	Researcher* getResearcherById(int workId);
 	void growResearchersIfNeeded();
 	void addArticleToResearcher(Researcher* r, const char* title, Date publisment, const char* mag);
     void DisplayAllemployees();

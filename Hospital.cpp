@@ -30,13 +30,9 @@ Hospital::Hospital(const string& name)
     physicalNumOfDepartments = 2;
     departments = new Department*[physicalNumOfDepartments];
 
-    logicalNumOfDoctors = 0;
-    physicalNumOfDoctors = 2;
-    doctors = new Doctor*[physicalNumOfDoctors];
-
-    logicalNumOfNurses = 0;
-    physicalNumOfNurses = 2;
-    nurses = new Nurse*[physicalNumOfNurses];
+    logicalNumOfEmployees = 0;
+    physicalNumOfEmployees = 2;
+    med_Employees = new Employee*[physicalNumOfEmployees];
 
 	logicalNumOfPatients = 0;
 	physicalNumOfPatients = 2;
@@ -130,74 +126,53 @@ void Hospital::print() const
 }
 
 
-void Hospital::growDoctorsIfNeeded()
+void Hospital::growMedEmployeesIfNeeded()
 {
-    if (logicalNumOfDoctors < physicalNumOfDoctors)
+    if (logicalNumOfEmployees < physicalNumOfEmployees)
         return;
 
-    physicalNumOfDoctors *= 2;
+    physicalNumOfEmployees *= 2;
 
-    Doctor** temp = new Doctor * [physicalNumOfDoctors];
-    for (int i = 0; i < logicalNumOfDoctors; ++i)
-        temp[i] = doctors[i];
-
-    delete[] doctors;
-    doctors = temp;
+    Employee** temp = new Employee * [physicalNumOfEmployees];
+    for (int i = 0; i < logicalNumOfEmployees; ++i)
+        temp[i] = med_Employees[i];
+    delete[] med_Employees;
+    med_Employees = temp;
 }
 
 
 void Hospital:: addDoctor(Doctor* doc, Department* department) 
 {
-    growDoctorsIfNeeded();
-    doctors[logicalNumOfDoctors] = new Doctor(*doc); // Create a copy of the doctor
-    logicalNumOfDoctors++;
-    if (department != nullptr)
-		*department += doctors[logicalNumOfDoctors-1];
-    //doctors[logicalNumOfDoctors - 1]->setDepartment(department);
+    growMedEmployeesIfNeeded();
+    med_Employees[logicalNumOfEmployees] = new Doctor(*doc); // Create a copy of the doctor
+    logicalNumOfEmployees++;
+    if (department != nullptr && dynamic_cast<Doctor*>(med_Employees[logicalNumOfEmployees - 1]))
+        *department += dynamic_cast<Doctor*>(med_Employees[logicalNumOfEmployees - 1]);
+        
+    
 }
-void Hospital::growNursesIfNeeded()
-{
-    if (logicalNumOfNurses < physicalNumOfNurses)
-        return;
 
-    physicalNumOfNurses *= 2;
-
-    Nurse** temp = new Nurse * [physicalNumOfNurses];
-    for (int i = 0; i < logicalNumOfNurses; ++i)
-        temp[i] = nurses[i];
-
-    delete[] nurses;
-    nurses = temp;
-}
 
     void Hospital:: addNurse(Nurse* nurse, Department* department) 
 {
-    growNursesIfNeeded();
-    nurses[logicalNumOfNurses] = new Nurse(*nurse); // Create a copy of the nurse
-    logicalNumOfNurses++;
-    if (department != nullptr)
-        nurses[logicalNumOfNurses - 1]->setDepartment(department);
+    growMedEmployeesIfNeeded();
+    med_Employees[logicalNumOfEmployees] = new Nurse(*nurse); // Create a copy of the nurse
+    logicalNumOfEmployees++;
+    if (department != nullptr && dynamic_cast<Nurse*>(med_Employees[logicalNumOfEmployees - 1]))
+        *department += dynamic_cast<Nurse*>(med_Employees[logicalNumOfEmployees - 1]);
 }
 
 void Hospital::DisplayAllemployees()
 {
     cout << "Doctors in Hospital:" << endl;
-    for (int i = 0; i < logicalNumOfDoctors; ++i) {
-        cout << " - " << doctors[i]->getName() << ", Work ID: " << doctors[i]->getWorkId() << ", Speciality: " << doctors[i]->getSpeciality() << ", department:";
-        if(doctors[i]->getDepartment())
-            cout << doctors[i]->getDepartment()->getName() << endl;
-        else
-			cout << "None" << endl;
+    for (int i = 0; i < logicalNumOfEmployees; ++i) {
+        cout << " - " << dynamic_cast<Doctor*>(med_Employees[i])->getName() << ", Work ID: " << med_Employees[i]->getWorkId() << endl;
     }
-
     cout << "Nurses in Hospital:" << endl;
-    for (int i = 0; i < logicalNumOfNurses; ++i) {
-        cout << " - " << nurses[i]->getName() << ", Work ID: " << nurses[i]->getWorkId() << ", Experience Years: " << nurses[i]->getExperienceYears() << ", department:";
-		if (nurses[i]->getDepartment())
-            cout << nurses[i]->getDepartment()->getName() << endl;
-		else
-			cout << "None" << endl;
+    for (int i = 0; i < logicalNumOfEmployees; ++i) {
+        cout << " - " << dynamic_cast<Nurse*>(med_Employees[i])->getName() << ", Work ID: " << med_Employees[i]->getWorkId() << endl;
     }
+    
 }
 void Hospital::addPatient(Patient* p)
 {
@@ -235,18 +210,18 @@ Patient* Hospital::getPatientById(int id)
 
 Employee* Hospital::getEmployeeById(int workId)
 {
-    for (int i = 0; i < logicalNumOfDoctors; i++)
+    for (int i = 0; i < logicalNumOfEmployees; i++)
     {
-        if (doctors[i]->getWorkId() == workId)
+        if (med_Employees[i]->getWorkId() == workId)
         {
-            return doctors[i];
+            return med_Employees[i];
         }
     }
-    for(int i = 0; i < logicalNumOfNurses; i++)
+    for(int i = 0; i < logicalNumOfEmployees; i++)
     {
-        if (nurses[i]->getWorkId() == workId)
+        if (med_Employees[i]->getWorkId() == workId)
         {
-            return nurses[i];
+            return med_Employees[i];
         }
 	}
     return nullptr;
@@ -280,11 +255,11 @@ void Hospital::addResearcher(Researcher* r)
 	logicalNumOfResearchers++;
 }
 
-Researcher* Hospital::getResearcherById(int id)
+Researcher* Hospital::getResearcherById(int workId)
 {
     for (int i = 0; i < logicalNumOfResearchers; i++)
     {
-        if(researchers[i]->getWorkId() == id)
+        if(researchers[i]->getWorkId() == workId)
         {
             return researchers[i];
         }

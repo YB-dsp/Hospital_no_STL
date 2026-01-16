@@ -17,7 +17,7 @@ private:
 	Department* assignedDepartment;
 
 public:
-    Patient(const char* name, Date bday, int id, Person::eGender gender, Department* dept);
+    Patient(const char* name, const Date bday, int id, Person::eGender gender, Department* dept);
     Patient(Patient& p);
 	~Patient(); // d'tor
 

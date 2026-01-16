@@ -255,6 +255,13 @@ void Hospital::addResearcher(Researcher* r)
 	logicalNumOfResearchers++;
 }
 
+
+void Hospital::addDoctoResearcher(DoctoResearcher* DocRes, Department* dept)  
+{
+    addDoctor(dynamic_cast<Doctor*>(DocRes), dept);
+    addResearcher(dynamic_cast<Researcher*>(DocRes));
+}
+
 Researcher* Hospital::getResearcherById(int workId)
 {
     for (int i = 0; i < logicalNumOfResearchers; i++)

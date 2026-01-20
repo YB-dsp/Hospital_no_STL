@@ -165,7 +165,8 @@ void Hospital:: addDoctor(Doctor* doc, Department* department)
 void Hospital::DisplayAllemployees()
 {
     cout << "Doctors in Hospital:" << endl;
-    for (int i = 0; i < logicalNumOfEmployees; ++i) {
+    for (int i = 0; i < logicalNumOfEmployees; ++i)
+    {
         cout << " - " << dynamic_cast<Doctor*>(med_Employees[i])->getName() << ", Work ID: " << med_Employees[i]->getWorkId() << endl;
     }
     cout << "Nurses in Hospital:" << endl;

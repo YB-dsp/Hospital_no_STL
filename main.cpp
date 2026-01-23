@@ -15,6 +15,350 @@ using namespace std;
 
 // Forward declaration for the hard-coded data function
 void initHardCodedData(Hospital& h);
+void addDepartment(Hospital& h)
+{
+    char buffer[256]; // Buffer for text inputs
+    cout << "Enter Department Name: ";
+    cin.getline(buffer, 255);
+    h.addDepartment(buffer);
+}
+
+// 2. Add Nurse
+void addNurse(Hospital& h)
+{
+    char buffer[256];
+    cout << "Enter Name: "; cin.getline(buffer, 255);
+    int id, exp;
+    cout << "Enter ID: ";
+    cin >> id;
+    int gen;
+    cout << "Enter 0 for male, 1 for female: ";
+    cin >> gen;
+    cin.ignore();
+    cout << "Enter Years of Experience: ";
+    cin >> exp;
+    cin.ignore();
+
+    cout << "Enter Department Name to assign: ";
+    char deptName[100];
+    cin.getline(deptName, 99);
+
+    Department* dept = h.getDepartmentByName(deptName);
+    if (dept) {
+        Nurse* n = new Nurse(buffer, Date(1, (Date::eMonth)1, 1990), id, (Person::eGender)gen, exp);
+        h.addNurse(n, dept);
+        cout << "Nurse added successfully.\n";
+        delete n; // Clean up the temp object (Hospital made a copy)
+    }
+    else {
+        cout << "Department not found! Action falied!\n";
+    }
+}
+
+// 3. Add Doctor
+void addDoctor(Hospital& h)
+{
+    char buffer[256];
+    cout << "Enter Name: "; cin.getline(buffer, 20);
+    int id;
+    cout << "Enter ID: "; cin >> id;
+    cin.ignore();
+    int gen;
+    cout << "Enter 0 for male, 1 for female: ";
+    cin >> gen;
+    cin.ignore();
+    cout << "Enter Specialty: ";
+    char spec[100];
+    cin.getline(spec, 20);
+    int ans;
+    cout << "Is " << buffer << " a Surgeon (1) , a Researcher (2), or None? (0)";
+    cin >> ans;
+    cin.ignore();
+    char deptName[100];
+    switch (ans)
+    {
+    case 0:
+    {
+        cout << "Enter Department Name to assign: ";
+        cin.getline(deptName, 99);
+
+        Department* dept3 = h.getDepartmentByName(deptName);
+        if (dept3)
+        {
+            Doctor* d = new Doctor(buffer, Date(1, (Date::eMonth)1, 1980), id, (Person::eGender)gen, spec);
+            h.addDoctor(d, dept3);
+            delete d;
+        }
+        else
+        {
+            cout << "Department not found!, action falied\n";
+        }
+        break;
+    }
+    case 1:
+    {
+        cout << "Enter number of surgeries performed: ";
+        int numSurg;
+        cin >> numSurg;
+        cin.ignore();
+        Surgeon* s = new Surgeon(buffer, Date(1, (Date::eMonth)1, 1980), id, (Person::eGender)gen, spec);
+        cout << "Enter Department Name to assign: ";
+        cin.getline(deptName, 99);
+        Department* dept1 = h.getDepartmentByName(deptName);
+        if (dept1)
+        {
+            h.addSurgeon(s, dept1);
+            delete s;
+        }
+        else
+        {
+            cout << "Department not found!, action falied\n";
+        }
+        break;
+    }
+    case 2:
+    {
+        DoctoResearcher* dr = new DoctoResearcher(buffer, Date(1, (Date::eMonth)1, 1980), id, (Person::eGender)gen, spec);
+        cout << "Enter Department Name to assign: ";
+        cin.getline(deptName, 99);
+        Department* dept2 = h.getDepartmentByName(deptName);
+        if (dept2)
+        {
+            h.addDoctoResearcher(dr, dept2);
+            delete dr;
+        }
+        else
+        {
+            cout << "Department not found!, action falied\n";
+        }
+        break;
+    }
+    default:
+        cout << "Invalid option.";
+        break;
+    }
+}
+
+// 4. Add Visit (Check Patient -> Add Visit)
+void addVisit(Hospital& h)
+{
+    char buffer[256];
+    int pID;
+    cout << "Enter Patient ID: ";
+    cin >> pID;
+    cin.ignore();
+
+    // 1. Check if patient exists
+    Patient* p = h.getPatientById(pID);
+
+    // 2. If NOT exists, create them
+    if (p == nullptr) {
+        cout << "Patient not found. Registering new patient...\n";
+        cout << "Enter Name: ";
+        cin.getline(buffer, 255);
+        int gen;
+        cout << "Enter 0 for male, 1 for female: ";
+        cin >> gen;
+        cin.ignore();
+        cout << "Enter Department Name to assign: ";
+        char deptName[100];
+        cin.getline(deptName, 99);
+        Department* dept = h.getDepartmentByName(deptName);
+        if (!dept) {
+            cout << "Department not found!, action falied\n";
+            return;
+        }
+
+        // Create temp patient
+        Patient* newP = new Patient(buffer, Date(1, (Date::eMonth)1, 2000), pID, (Person::eGender)gen, dept);
+        h.addPatient(newP);
+        delete newP; // Hospital made a copy
+
+        // Now retrieve the copy stored in Hospital
+        p = h.getPatientById(pID);
+    }
+
+    // 3. Add the Visit
+    cout << "-- Adding Visit Details --\n";
+    cout << "Purpose of Visit: "; 
+    cin.getline(buffer, 255);
+    cout << "Target Department: ";
+    char deptName[100];
+    cin.getline(deptName, 99);
+    Department* dept = h.getDepartmentByName(deptName);
+    cout << "Enter Caretaker WorkID: ";
+    int caretakerId;
+    cin >> caretakerId;
+    cin.ignore();
+    Employee* caretaker = h.getEmployeeById(caretakerId);
+
+    if (dept != p->getAssignedDepartment())
+    {
+        cout << "Warning: Patient is not assigned to this department. Changing assigned department.\n";
+        p->changeAssignedDepartment(dept);
+    }
+    if (caretaker == nullptr)
+    {
+        cout << "Caretaker with WorkID " << caretakerId << " not found. Action failed.\n";
+        return;
+    }
+    int ans;
+    cout << "Is this for a Surgury? (1 - yes / 0 - no)\n";
+    cin >> ans;
+    cin.ignore();
+    if (ans == 1)
+    {
+        int room;
+        cout << "Enter Surgury room number:\n";
+        cin >> room;
+        cout << "has patient fasted? (1 - yes / 0 - no)\n";
+        cin >> ans;
+        cin.ignore();
+        bool fast = false;
+        if (ans == 1)
+            fast = true;
+        h.newSurgeryVisit(p, buffer, Date(9, (Date::eMonth)1, 2026), caretaker, dept, room, fast);
+        cout << "Visit added successfully.\n";
+        return;
+    }
+    h.newVisit(p, buffer, Date(9, (Date::eMonth)1, 2026), caretaker, dept);
+    cout << "Visit added successfully.\n";
+}
+
+// 5. Add Researcher
+void addResearcher(Hospital& h)
+{
+    char buffer[256];
+    cout << "Enter Name: ";
+    cin.getline(buffer, 255);
+    int id; cout << "Enter ID: ";
+    cin >> id;
+    cin.ignore();
+    int gen;
+    cout << "Enter 0 for male, 1 for female: ";
+    cin >> gen;
+    cin.ignore();
+    int ans;
+    cout << "Is " << buffer << " also a Doctor? (1 for Yes, 0 for No): ";
+    cin >> ans;
+    cin.ignore();
+    if (ans == 1)
+    {
+        cout << "Enter Specialty: ";
+        char spec[100];
+        cin.getline(spec, 99);
+        DoctoResearcher* dr = new DoctoResearcher(buffer, Date(1, (Date::eMonth)1, 1980), id, (Person::eGender)gen, spec);
+        cout << "Enter Department Name to assign: ";
+        char deptName[100];
+        cin.getline(deptName, 99);
+        Department* dept = h.getDepartmentByName(deptName);
+        if (dept)
+        {
+            h.addDoctoResearcher(dr, dept);
+            delete dr;
+        }
+        else {
+            cout << "Department not found!, action falied\n";
+        }
+        return;
+    }
+    else
+    {
+        Researcher* r = new Researcher(buffer, Date(1, (Date::eMonth)1, 1985), id, (Person::eGender)gen);
+        h.addResearcher(r);
+        delete r;
+        return;
+    }
+}
+
+// 6. Add Article to Researcher
+void addArticleToResearcher(Hospital& h)
+{
+    char buffer[256];
+    int rId;
+    cout << "Enter Researcher workID: ";
+    cin >> rId;
+    cin.ignore(); // Clear newline from buffer
+
+    // 1. Find the Researcher pointer first
+    Researcher* r = h.getResearcherById(rId);
+
+    if (r != nullptr)
+    {
+        cout << "Article Title: ";
+        cin.getline(buffer, 255);
+
+        cout << "Magazine Name: ";
+        char mag[100];
+        cin.getline(mag, 99);
+
+        int d, m, y;
+        cout << "Enter Publication Date (Day Month Year): ";
+        cin >> d >> m >> y;
+        cin.ignore();
+
+        // 2. Call the function directly with the pointer and data
+        h.addArticleToResearcher(r, buffer, Date(d, (Date::eMonth)m, y), mag);
+        cout << "Article added successfully.\n";
+    }
+    else
+    {
+        cout << "Error: Researcher with workID " << rId << " not found.\n";
+    }
+}
+
+// 7. Show Patients in Department
+void showPatientsInDepartment(Hospital& h)
+{
+    char buffer[256];
+    cout << "Enter Department Name: ";
+    cin.getline(buffer, 255);
+    Department* d = h.getDepartmentByName(buffer);
+    if (d)
+    {
+        h.showDepartmentPatients(d);
+    }
+    else {
+        cout << "Department not found!\n";
+    }
+}
+
+
+// 10. Search Patient by ID
+void searchPatientByID(Hospital& h)
+{
+    int id; cout << "Enter ID: "; cin >> id;
+    Patient* p = h.getPatientById(id);
+    if (p) {
+        // p->show();
+        cout << "Patient found: " << p->getName() << endl; // Assuming getName exists
+        if (h.isSurgery(p))
+            cout << "This patient visits for a Surgury.\n";
+        else
+            cout << "This patient visit for tests.\n";
+    }
+    else {
+        cout << "Patient not found.\n";
+    }
+}
+
+// 11. Test << operator
+void testOperators()
+{
+    // Create dummy objects
+    Date d(17, (Date::eMonth)8, 2025);
+    Article art("AI Research", d, "Tech Weekly");
+    Doctor doc("Dr. Who", Date(1, (Date::eMonth)1, 1980), 111, (Person::eGender)0, "none");
+
+    // Test the operator
+    cout << "Testing Date output: " << d << endl;
+    cout << "Testing Article output: " << art << endl;
+    cout << "Testing Employee output: " << doc << endl;
+
+
+}
+
+
 
 int main()
 {
@@ -23,10 +367,9 @@ int main()
 
     // --- STEP 1: Hard-Coded Data (Pre-loading the system) ---
     initHardCodedData(h);
-
     bool running = true;
     int choice;
-    char buffer[256]; // Buffer for text inputs
+    
 
     // --- STEP 2: Interactive Menu ---
     while (running)
@@ -44,8 +387,9 @@ int main()
         cout << "8.  Show All Medical Staff\n";
         cout << "9.  Show Researchers in Research Center\n";
         cout << "10. Search Patient by ID\n";
-		cout << "11. Test << operator\n";
-        cout << "12. Exit\n";
+        cout << "11. Test << operator\n";
+        cout << "12. Show All Surgeons\n";
+        cout << "13. Exit\n";
         cout << "Select option: ";
         cin >> choice;
         cin.ignore(); // Clean buffer
@@ -54,240 +398,64 @@ int main()
         {
         case 1: // Add Department
         {
-            cout << "Enter Department Name: ";
-            cin.getline(buffer, 255);
-            h.addDepartment(buffer);
+            addDepartment(h);
             break;
         }
         case 2: // Add Nurse
         {
-            cout << "Enter Name: "; cin.getline(buffer, 255);
-            int id, exp;
-            cout << "Enter ID: ";
-            cin >> id;
-            int gen;
-            cout << "Enter 0 for male, 1 for female: ";
-            cin >> gen;
-            cin.ignore();
-            cout << "Enter Years of Experience: ";
-            cin >> exp;
-            cin.ignore();
-
-            cout << "Enter Department Name to assign: ";
-            char deptName[100];
-            cin.getline(deptName, 99);
-
-            Department* dept = h.getDepartmentByName(deptName); 
-            if (dept) {
-                Nurse* n = new Nurse(buffer, Date(1, (Date::eMonth)1, 1990), id, (Person::eGender)gen, exp);
-                h.addNurse(n, dept);
-				cout << "Nurse added successfully.\n";
-                delete n; // Clean up the temp object (Hospital made a copy)
-            }
-            else {
-                cout << "Department not found! Action falied!\n";
-            }
+            addNurse(h);
             break;
         }
         case 3: // Add Doctor
         {
-            cout << "Enter Name: "; cin.getline(buffer, 20);
-            int id;
-            cout << "Enter ID: "; cin >> id;
-            cin.ignore();
-			int gen;
-            cout << "Enter 0 for male, 1 for female: ";
-            cin >> gen;
-            cin.ignore();
-            cout << "Enter Specialty: ";
-            char spec[100]; 
-            cin.getline(spec, 20);
-
-            cout << "Enter Department Name to assign: ";
-            char deptName[100];
-            cin.getline(deptName, 99);
-
-            Department* dept = h.getDepartmentByName(deptName);  
-            if (dept) {
-                Doctor* d = new Doctor(buffer, Date(1, (Date::eMonth)1, 1980), id, (Person::eGender)gen, spec);
-                h.addDoctor(d, dept);
-                delete d;
-            }
-            else {
-                cout << "Department not found!, action falied\n";
-            }
+            addDoctor(h);
             break;
         }
         case 4: // Add Visit 
         {
-            int pID;
-            cout << "Enter Patient ID: ";
-            cin >> pID;
-            cin.ignore();
-
-            // 1. Check if patient exists
-            Patient* p = h.getPatientById(pID);
-
-            // 2. If NOT exists, create them
-            if (p == nullptr) {
-                cout << "Patient not found. Registering new patient...\n";
-                cout << "Enter Name: "; 
-                cin.getline(buffer, 255);
-                int gen;
-                cout << "Enter 0 for male, 1 for female: ";
-                cin >> gen;
-                cin.ignore();
-                cout << "Enter Department Name to assign: ";
-                char deptName[100]; 
-                cin.getline(deptName, 99);
-                Department* dept = h.getDepartmentByName(deptName);  
-                if (!dept) {
-                    cout << "Department not found!, action falied\n";
-                    break;
-                }
-
-                // Create temp patient
-                Patient* newP = new Patient(buffer, Date(1, (Date::eMonth)1, 2000), pID, (Person::eGender)gen, dept);
-                h.addPatient(newP);
-                delete newP; // Hospital made a copy
-
-                // Now retrieve the copy stored in Hospital
-                p = h.getPatientById(pID);
-            }
-
-            // 3. Add the Visit
-            cout << "-- Adding Visit Details --\n";
-            cout << "Purpose of Visit: "; cin.getline(buffer, 255);
-            cout << "Target Department: ";
-            char deptName[100]; 
-            cin.getline(deptName, 99);
-            Department* dept = h.getDepartmentByName(deptName);
-			cout << "Enter Caretaker WorkID: ";
-			int caretakerId;
-            cin >> caretakerId;
-			cin.ignore();
-            Employee* caretaker = h.getEmployeeById(caretakerId); 
-
-            if (dept != p->getAssignedDepartment())
-            {
-                    cout << "Warning: Patient is not assigned to this department. Changing assigned department.\n";
-                    p->changeAssignedDepartment(dept);
-            }
-			if (caretaker == nullptr)
-            {
-                cout << "Caretaker with WorkID " << caretakerId << " not found. Action failed.\n";
-                break;
-            }
-            h.newVisit(p, buffer, Date(9, (Date::eMonth)1, 2026), caretaker, dept);
-            cout << "Visit added successfully.\n";
-            
+            addVisit(h);
             break;
         }
         case 5: // Add Researcher
         {
-            cout << "Enter Name: "; cin.getline(buffer, 255);
-            int id; cout << "Enter ID: "; 
-            cin >> id;
-            cin.ignore();
-			int gen; 
-            cout << "Enter 0 for male, 1 for female: ";
-			cin >> gen;
-			cin.ignore();
-
-            Researcher* r = new Researcher(buffer, Date(1, (Date::eMonth)1, 1985), id, (Person::eGender)gen);
-            h.addResearcher(r);
-            delete r;
+            addResearcher(h);
             break;
         }
         case 6: // Add Article
         {
-            int rId;
-            cout << "Enter Researcher workID: ";
-            cin >> rId;
-            cin.ignore(); // Clear newline from buffer
-
-            // 1. Find the Researcher pointer first
-            Researcher* r = h.getResearcherById(rId);
-
-            if (r != nullptr)
-            {
-                cout << "Article Title: ";
-                cin.getline(buffer, 255);
-
-                cout << "Magazine Name: ";
-                char mag[100];
-                cin.getline(mag, 99);
-
-                int d, m, y;
-                cout << "Enter Publication Date (Day Month Year): ";
-                cin >> d >> m >> y;
-                cin.ignore();
-
-                // 2. Call the function directly with the pointer and data
-                h.addArticleToResearcher(r, buffer, Date(d, (Date::eMonth)m, y), mag);
-                cout << "Article added successfully.\n";
-            }
-            else
-            {
-                cout << "Error: Researcher with workID " << rId << " not found.\n";
-            }
+            addArticleToResearcher(h);
             break;
         }
         case 7: // Show Patients in Dept
         {
-            cout << "Enter Department Name: ";
-            cin.getline(buffer, 255);
-            Department* d = h.getDepartmentByName(buffer);
-            if (d)
-             {
-              
-                h.showDepartmentPatients(d);
-             }
-            else {
-                cout << "Department not found!\n";
-            }
+            showPatientsInDepartment(h);
             break;
         }
         case 8: // Show Medical Staff
             h.DisplayAllemployees();
             break;
 
-		case 9: // Show Researchers in Research Center
-             h.showResearchers(); 
+        case 9: // Show Researchers in Research Center
+            h.showResearchers();
             break;
 
         case 10: // Search Patient
         {
-            int id; cout << "Enter ID: "; cin >> id;
-            Patient* p = h.getPatientById(id);
-            if (p) {
-                // p->show();
-                cout << "Patient found: " << p->getName() << endl; // Assuming getName exists
-            }
-            else {
-                cout << "Patient not found.\n";
-            }
+            searchPatientByID(h);
             break;
         }
-		case 11: // Ostream Operator Test
+        case 11: // Ostream Operator Test
         {
-            // Create dummy objects
-            Date d(17, (Date::eMonth)8, 2025);
-            Article art("AI Research", d, "Tech Weekly");
-            Doctor doc("Dr. Who", Date(1, (Date::eMonth)1, 1980), 111, (Person::eGender)0, "none");
-
-
-
-            // Test the operator
-            cout << "Testing Date output: " << d << endl;
-            cout << "Testing Article output: " << art << endl;
-			cout << "Testing Employee output: " << doc << endl;
-
-
+            testOperators();
+            break;
+        }
+        case 12:
+        {
+            h.DisplayAllSurgeons();
             break;
         }
 
-        case 12: // Exit
+        case 13: // Exit
             running = false;
             cout << "Goodbye!\n";
             break;

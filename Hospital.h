@@ -9,6 +9,8 @@
 #include "Researcher.h"
 #include "ResearchCenter.h"
 #include "DoctoResearcher.h"
+#include "Surgeon.h"
+#include "Surgeryvisit.h"
 #include <string>
 #include <iostream>
 
@@ -75,6 +77,7 @@ public:
 
 
     void addDoctor(Doctor* doc, Department* department);
+	void addSurgeon(Surgeon* surg, Department* department); // specialized add for surgeons
 
     void addNurse(Nurse* nurse, Department* department);
 
@@ -85,7 +88,9 @@ public:
 	Employee* getEmployeeById(int workId);
 
 	void newVisit(Patient* p, const char* purpose, const Date& arrival, Employee* caretaker, Department* dept);
+	void newSurgeryVisit(Patient* p, const char* purpose, const Date& arrival, Employee* caretaker, Department* dept, int roomNum, bool fast);
 	void growVisitsIfNeeded();
+    bool isSurgery(Patient* p);
 
 	void addResearcher(Researcher* r);
 	Researcher* getResearcherById(int workId);
@@ -95,6 +100,7 @@ public:
 	void growResearchersIfNeeded();
 	void addArticleToResearcher(Researcher* r, const char* title, Date publisment, const char* mag);
     void DisplayAllemployees();
+    void DisplayAllSurgeons();
     void showDepartmentPatients(Department* dept);
     void showResearchers();
     // enabling operand uses:

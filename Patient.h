@@ -8,6 +8,7 @@ using namespace std;
 class Employee; // Forward declaration
 class Department; // Forward declaration
 class Visit; // Forward declaration
+class Surguryvisit; // Forward declaration
 
 class Patient : public Person {
 private:
@@ -22,6 +23,8 @@ public:
 	~Patient(); // d'tor
 
 	Visit* createVisit(const char* purpose, const Date& arrival, Employee* caretaker, Department* dept);
+	Visit* createSurgeryVisit(const char* purpose, const Date& arrival, Employee* caretaker, Department* dept, int roomNum, bool fast = true);
+	Visit* getLastVisit();
 	void growVisitsIfNeeded();
 	void changeAssignedDepartment(Department* dept);
 	Department* getAssignedDepartment();

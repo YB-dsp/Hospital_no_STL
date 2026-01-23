@@ -1,5 +1,7 @@
 #include "Patient.h"
 #include "Visit.h"
+#include "Surgeryvisit.h"
+
 
 Patient::Patient(const char* name, const Date& bday, int id, Person::eGender gender, Department* dept): Person(name,bday,id,gender)
 {
@@ -11,9 +13,13 @@ Patient::Patient(const char* name, const Date& bday, int id, Person::eGender gen
 
 Patient::Patient(Patient& p): Person(p)
 {
-	physicalNumOfVisits = 2;
-	logicalNumOfVisits = 0;
+	physicalNumOfVisits = p.physicalNumOfVisits;
+	logicalNumOfVisits = p.logicalNumOfVisits;
 	visits = new Visit * [physicalNumOfVisits];
+	for (int i = 0; i < logicalNumOfVisits; i++)
+	{
+		visits[i] = new Visit(*p.visits[i]);
+	}
 	assignedDepartment = p.assignedDepartment;
 }
 
@@ -31,6 +37,21 @@ Visit* Patient::createVisit(const char* purpose, const Date& arrival, Employee* 
 	growVisitsIfNeeded();
 	visits[logicalNumOfVisits] = new Visit(this, purpose, arrival, caretaker, dept);
 	logicalNumOfVisits++;
+	return visits[logicalNumOfVisits - 1];
+}
+
+Visit* Patient::createSurgeryVisit(const char* purpose, const Date& arrival, Employee* caretaker, Department* dept, int roomNum, bool fast)
+{
+	growVisitsIfNeeded();
+	visits[logicalNumOfVisits] = new Surgeryvisit(this, purpose, arrival, caretaker, dept, roomNum, fast);
+	logicalNumOfVisits++;
+	return visits[logicalNumOfVisits - 1];
+}
+
+Visit* Patient::getLastVisit()
+{
+	if(!visits[logicalNumOfVisits-1])
+		return nullptr;
 	return visits[logicalNumOfVisits - 1];
 }
 

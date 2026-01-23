@@ -139,6 +139,8 @@
     <ClInclude Include="Researcher.h" />
     <ClInclude Include="Article.h" />
     <ClInclude Include="Patient.h" />
+    <ClInclude Include="Surgeon.h" />
+    <ClInclude Include="SurgeryVisit.h" />
     <ClInclude Include="Visit.h" />
   </ItemGroup>
   <ItemGroup>
@@ -155,6 +157,8 @@
     <ClCompile Include="ResearchCenter.cpp" />
     <ClCompile Include="Article.cpp" />
     <ClCompile Include="Researcher.cpp" />
+    <ClCompile Include="Surgeon.cpp" />
+    <ClCompile Include="SurgeryVisit.cpp" />
     <ClCompile Include="Visit.cpp" />
   </ItemGroup>
   <ItemGroup>

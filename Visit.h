@@ -23,6 +23,7 @@ public:
 	Visit(Patient* p, const char* purpose, const Date& arrival, Employee* caretaker, Department* dept);
 	Visit(const Visit& v);
 	void operator=(const Visit& v);
+	virtual ~Visit() {} // d'tor
 
 };
 

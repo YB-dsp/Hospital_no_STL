@@ -152,6 +152,15 @@ void Hospital:: addDoctor(Doctor* doc, Department* department)
     
 }
 
+void Hospital::addSurgeon(Surgeon* surg, Department* department)
+{
+    growMedEmployeesIfNeeded();
+    med_Employees[logicalNumOfEmployees] = new Surgeon(*surg); // Create a copy of the doctor
+    logicalNumOfEmployees++;
+    if (department != nullptr && dynamic_cast<Surgeon*>(med_Employees[logicalNumOfEmployees - 1]))
+        *department += dynamic_cast<Surgeon*>(med_Employees[logicalNumOfEmployees - 1]);
+}
+
 
     void Hospital:: addNurse(Nurse* nurse, Department* department) 
 {
@@ -164,16 +173,52 @@ void Hospital:: addDoctor(Doctor* doc, Department* department)
 
 void Hospital::DisplayAllemployees()
 {
-    cout << "Doctors in Hospital:" << endl;
-    for (int i = 0; i < logicalNumOfEmployees; ++i)
-    {
-        cout << " - " << dynamic_cast<Doctor*>(med_Employees[i])->getName() << ", Work ID: " << med_Employees[i]->getWorkId() << endl;
-    }
-    cout << "Nurses in Hospital:" << endl;
+     cout << "Doctors in Hospital:" << endl;
+     const char* gender[2] = { "male", "female" };
+     for (int i = 0; i < logicalNumOfEmployees; ++i) {
+         Doctor* temp = dynamic_cast<Doctor*>(med_Employees[i]);
+         if (temp)
+         {
+
+             cout << " - " << (temp)->getName() << ", Work ID: " << temp->getWorkId() << ", Gender: " <<
+                 gender[temp->getGender()] << ", Speciality: " << dynamic_cast<Doctor*>(temp)->getSpeciality() << ", Department: ";
+             if (temp->getDepartment())
+                 cout << temp->getDepartment()->getName() << endl;
+             else
+                 cout << " None." << endl;
+         }
+     }
+     cout << "Nurses in Hospital:" << endl;
+     for (int i = 0; i < logicalNumOfEmployees; ++i) {
+         Nurse* temp = dynamic_cast<Nurse*>(med_Employees[i]);
+         if (temp)
+         {
+             cout << " - " << temp->getName() << ", Work ID: " << temp->getWorkId() << ", Gender: " <<
+                 gender[temp->getGender()] << ", Experience: " << temp->getExperienceYears() << " years, Department: ";
+             if (temp->getDepartment())
+                 cout << temp->getDepartment()->getName() << endl;
+             else
+                 cout << " None." << endl;
+         }
+     }
+
+}
+void Hospital::DisplayAllSurgeons()
+{
+    cout << "Surgeons in Hospital:" << endl;
+    const char* gender[2] = { "male", "female" };
     for (int i = 0; i < logicalNumOfEmployees; ++i) {
-        cout << " - " << dynamic_cast<Nurse*>(med_Employees[i])->getName() << ", Work ID: " << med_Employees[i]->getWorkId() << endl;
+        Surgeon* temp = dynamic_cast<Surgeon*>(med_Employees[i]);
+        if (temp)
+        {
+            cout << " - " << (temp)->getName() << ", Work ID: " << temp->getWorkId() << ", Gender: " <<
+                gender[temp->getGender()] << ", Speciality: " << dynamic_cast<Doctor*>(temp)->getSpeciality() << " Number of Surguries: "<< temp->getNumOfSurgeries() << ", Department: ";
+            if (temp->getDepartment())
+                cout << temp->getDepartment()->getName() << endl;
+            else
+                cout << " None." << endl;
+        }
     }
-    
 }
 void Hospital::addPatient(Patient* p)
 {
@@ -234,6 +279,12 @@ void Hospital::newVisit(Patient* p,const char* purpose, const Date& arrival, Emp
 	visits[logicalNumOfVisits] = p->createVisit(purpose, arrival, caretaker, dept);
 }
 
+void Hospital::newSurgeryVisit(Patient* p, const char* purpose, const Date& arrival, Employee* caretaker, Department* dept, int roomNum, bool fast)
+{
+    growVisitsIfNeeded();
+    visits[logicalNumOfVisits] = p->createSurgeryVisit(purpose, arrival, caretaker, dept, roomNum, fast);
+}
+
 void Hospital::growVisitsIfNeeded()
 {
     if (logicalNumOfVisits == physicalNumOfVisits)
@@ -247,6 +298,16 @@ void Hospital::growVisitsIfNeeded()
         delete[] visits;
         visits = temp;
 	}
+}
+
+bool Hospital::isSurgery(Patient* p)
+{
+	Surgeryvisit* temp = dynamic_cast<Surgeryvisit*>(p->getLastVisit()) ;
+    if (temp!=nullptr)
+    {
+        return true;
+	}
+    return false;
 }
 
 void Hospital::addResearcher(Researcher* r)

@@ -6,7 +6,7 @@ using namespace std;
 #include "Department.h"
 #include "Employee.h"
 
-class Doctor : virtual public Employee
+class Doctor :virtual public Employee
 {   
     private:
         char* Speciality;
@@ -14,7 +14,7 @@ class Doctor : virtual public Employee
     public:
         Doctor(const char* n, const Date& bday, int id, Person::eGender gender, const char* spec, Department* dept = nullptr);  // c'tor
         Doctor(Doctor& doc);
-        ~Doctor(); //d'tor
+        virtual ~Doctor(); //d'tor
         
         void setSpeciality(char* spec);
         char* getSpeciality();
